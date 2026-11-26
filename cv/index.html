@@ -13,7 +13,8 @@
         /* CV-specific screen styles */
         .cv-main { max-width: 1100px; margin: 0 auto; padding: 8px 28px 24px; }
         .cv-wrapper {
-            width: 21cm;
+            width: 100%;
+            max-width: 21cm;
             margin: 0 auto;
         }
 
@@ -75,9 +76,10 @@
         .cv-doc {
             background: white;
             color: #1a1a1a;
-            width: 21cm;
+            width: 100%;
             min-height: 29.7cm;
             padding: 2cm 1.6cm;
+            overflow-wrap: anywhere;
             box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
             border-radius: 2px;
         }
@@ -319,6 +321,28 @@
             text-decoration: underline;
         }
 
+        .cv-count {
+            font-weight: 400;
+            font-size: 0.85rem;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+
+        [hidden] { display: none !important; }
+
+        @media (max-width: 640px) {
+            .cv-main { padding: 0 0 16px; }
+            .cv-save-btn { padding: 0 16px; flex-wrap: wrap; }
+            .cv-doc { min-height: 0; padding: 24px 18px; box-shadow: none; border-radius: 0; }
+            .cv-edu-item { flex-direction: column; gap: 0.1rem; }
+            .cv-edu-period { width: auto; }
+            .cv-pub-item, .cv-patent-item { gap: 0.5rem; }
+            .cv-pub-num, .cv-patent-num { width: 34px; }
+            .cv-activity-item { gap: 0.6rem; }
+            .cv-activity-date { width: 62px; }
+            .cv-name { font-size: 1.6rem; }
+        }
+
         /* Print / Save as PDF */
         @page {
             size: A4;
@@ -330,7 +354,8 @@
             .site-footer,
             .skip,
             .cv-save-btn,
-            .cv-mode-toggle {
+            .cv-mode-toggle,
+            [hidden] {
                 display: none !important;
             }
 
@@ -365,9 +390,10 @@
             }
 
             /* Add top padding after page break so content isn't flush to edge */
-            .cv-section {
-                break-inside: avoid;
-                page-break-inside: avoid;
+            .cv-section-title,
+            .cv-subsection {
+                break-after: avoid;
+                page-break-after: avoid;
             }
 
             .cv-pub-item,
@@ -378,10 +404,7 @@
                 page-break-inside: avoid;
             }
 
-            /* Breathing room at top of a continued section */
-            .cv-section + .cv-section {
-                padding-top: 0.3cm;
-            }
+            .cv-doc { min-height: 0 !important; }
         }
     </style>
 </head>
@@ -401,18 +424,17 @@
     <main id="main" class="cv-main">
         <div class="cv-wrapper">
             <div class="cv-save-btn">
-                <div class="cv-mode-toggle" id="cv-mode-toggle">
+                <div class="cv-mode-toggle" id="cv-mode-toggle" hidden>
                     <button type="button" data-mode="domestic">Domestic (KR)</button>
                     <button type="button" data-mode="international">International (EN)</button>
                 </div>
-                <button onclick="window.print()">Save as PDF</button>
+                <button type="button" id="cv-print" hidden>Save as PDF</button>
             </div>
 
-            <div class="cv-doc" id="cv-doc">
-                <!-- Rendered by JS -->
-                <p style="color: var(--text-muted); font-size: 0.9rem;">Loading CV...</p>
-                <noscript><p>This page needs JavaScript to build the CV from the site data. The same information is available on the <a href="../">About</a> and <a href="../publications/">Publications</a> pages.</p></noscript>
-            </div>
+            <!--BUILD:body-->
+<div class="cv-doc" id="cv-doc-domestic"><header class="cv-header"><h1 class="cv-name">Minseung Kim (김민승)</h1><div class="cv-title-line">Ph.D. Student &middot; Department of Electrical and Electronic Engineering, Hanyang University</div><div class="cv-contact"><span>minseung224@hanyang.ac.kr</span><span>51 citations &middot; h-index 4 &middot; i10-index 2</span></div></header><section class="cv-section"><h2 class="cv-section-title">Education</h2><div class="cv-edu-item"><div class="cv-edu-period">2024.03. - Present</div><div class="cv-edu-body"><strong>Ph.D. in Electrical and Electronic Engineering</strong><span>Hanyang University (한양대학교)</span></div></div><div class="cv-edu-item"><div class="cv-edu-period">2022.09. - 2024.02.</div><div class="cv-edu-body"><strong>M.S. in Electrical Engineering</strong><span>Mokpo National University (국립목포대학교)</span></div></div><div class="cv-edu-item"><div class="cv-edu-period">2019.03. - 2022.08.</div><div class="cv-edu-body"><strong>B.S. in Electrical and Control Engineering</strong><span>Mokpo National University (국립목포대학교)</span></div></div></section><section class="cv-section"><h2 class="cv-section-title">Experiences</h2><div class="cv-edu-item"><div class="cv-edu-period">2021.06. - 2021.08.</div><div class="cv-edu-body"><strong>Shinsung Industrial Electric Co., Ltd.</strong><span>Research Intern</span></div></div></section><section class="cv-section"><h2 class="cv-section-title">Research Interests</h2><div class="cv-interests">Power electronics, High-frequency transformers, Finite element method, Machine learning-based optimal design</div></section><section class="cv-section"><h2 class="cv-section-title">Journal Publications <span class="cv-count">(9 total: SCI 6, KCI 3)</span></h2><h3 class="cv-subsection">SCI</h3><div class="cv-pub-item"><div class="cv-pub-num">[J1]</div><div class="cv-pub-body"><span class="pub-title-text"><a href="https://doi.org/10.1109/ACCESS.2026.3727462" target="_blank" rel="noopener noreferrer">Performance Analysis and Design Guidelines of Single and Multi-PA Driving Architectures for 5.8 GHz RF-Based Wireless Power Transfer Systems</a></span><span class="pub-meta">Kang M. Seo, <strong>Min S. Kim</strong>, Keon W. Kim, Moon Y. Kim and Eun S. Lee &mdash; <em>IEEE Access</em>, 2026.08.</span></div></div><div class="cv-pub-item"><div class="cv-pub-num">[J2]</div><div class="cv-pub-body"><span class="pub-title-text"><a href="https://doi.org/10.1109/TIE.2025.3613647" target="_blank" rel="noopener noreferrer">Feedforward Droop Control for Reactive Power Balancing in Grid-Forming Inverters With Line Impedance Compensation</a></span><span class="pub-meta">Hyun J. Kim, <strong>Min S. Kim</strong>, Ho J. Lee, and Eun S. Lee &mdash; <em>IEEE Transactions on Industrial Electronics</em>, 2025.11.</span></div></div><div class="cv-pub-item"><div class="cv-pub-num">[J3]</div><div class="cv-pub-body"><span class="pub-title-text"><a href="https://doi.org/10.1038/s41598-025-12578-3" target="_blank" rel="noopener noreferrer">A machine learning optimized Dielectric Ultra-focused Oscillatory (DUO) electrode for low temperature electrosurgery</a></span><span class="pub-meta">Bo H. Choi, Jun H. Heo, <strong>Min S. Kim</strong>, In S. Choi &amp; Eun S. Lee &mdash; <em>Scientific Reports</em>, 2025.07.</span></div></div><div class="cv-pub-item"><div class="cv-pub-num">[J4]</div><div class="cv-pub-body"><span class="pub-title-text"><a href="https://doi.org/10.1109/OJPEL.2025.3591640" target="_blank" rel="noopener noreferrer">Seamless Transition Control Method of Grid-connected Inverters under Unbalanced Voltage Conditions</a></span><span class="pub-meta">Hyun J. Kim, Ho J. Lee, <strong>Min S. Kim</strong>, and Eun S. Lee &mdash; <em>IEEE Open Journal of Power Electronics</em>, 2025.07.</span></div></div><div class="cv-pub-item"><div class="cv-pub-num">[J5]</div><div class="cv-pub-body"><span class="pub-title-text"><a href="https://doi.org/10.1109/TIE.2025.3549103" target="_blank" rel="noopener noreferrer">Enhanced Islanding Detection for GFM and GFL Inverters Using Negative Sequence Current Injection</a></span><span class="pub-meta">Hyun J. Kim, <strong>Min S. Kim</strong>, and Eun S. Lee &mdash; <em>IEEE Transactions on Industrial Electronics</em>, 2025.03.</span></div></div><div class="cv-pub-item"><div class="cv-pub-num">[J6]</div><div class="cv-pub-body"><span class="pub-title-text"><a href="https://doi.org/10.3390/en17040940" target="_blank" rel="noopener noreferrer">A DCM-Based Non-Isolated Step-Down DC Transformer</a></span><span class="pub-meta"><strong>Minseung Kim</strong>, Donghee Choi, and Soo Hyoung Lee &mdash; <em>MDPI Energies</em>, 2024.02.</span></div></div><h3 class="cv-subsection">KCI</h3><div class="cv-pub-item"><div class="cv-pub-num">[J7]</div><div class="cv-pub-body"><span class="pub-title-text"><a href="https://doi.org/10.6113/TKPE.2025.30.6.513" target="_blank" rel="noopener noreferrer">인공 신경망 기반 2D 루프코일 자기장 집속 기술 연구</a></span><span class="pub-meta"><strong>김민승</strong>, 이민섭, 박영진, 이은수 &mdash; <em>전력전자학회논문지</em>, 2025.12.</span></div></div><div class="cv-pub-item"><div class="cv-pub-num">[J8]</div><div class="cv-pub-body"><span class="pub-title-text"><a href="https://doi.org/10.6113/TKPE.2025.30.4.340" target="_blank" rel="noopener noreferrer">강화학습 기반 DAB 컨버터용 PCB 평면 변압기 최적 설계 연구</a></span><span class="pub-meta"><strong>김민승</strong>, 이은수 &mdash; <em>전력전자학회논문지</em>, 2025.08.</span></div></div><div class="cv-pub-item"><div class="cv-pub-num">[J9]</div><div class="cv-pub-body"><span class="pub-title-text"><a href="https://doi.org/10.6113/TKPE.2024.29.5.345" target="_blank" rel="noopener noreferrer">MMC 기반 직류철도 급전시스템 모델링 연구</a></span><span class="pub-meta">이호준, <strong>김민승</strong>, 민명환, 이은수 &mdash; <em>전력전자학회논문지</em>, 2024.10.</span></div></div></section><section class="cv-section"><h2 class="cv-section-title">Conference Papers <span class="cv-count">(16 total: International 4, Domestic 12)</span></h2><h3 class="cv-subsection">International</h3><div class="cv-pub-item"><div class="cv-pub-num">[C1]</div><div class="cv-pub-body"><span class="pub-title-text"><a href="https://doi.org/10.1109/ECCEEurope67962.2026.11737751" target="_blank" rel="noopener noreferrer">Neural-Network-Assisted Multi-Objective Optimization of High-Frequency Transformers</a></span><span class="pub-meta"><strong>Minseung Kim</strong>, Joon H. Jeon, and Eun S. Lee &mdash; <em>2026 Energy Conversion Congress &amp; Expo Europe (ECCE Europe)</em>, 2026.09.</span></div></div><div class="cv-pub-item"><div class="cv-pub-num">[C2]</div><div class="cv-pub-body"><span class="pub-title-text"><a href="https://doi.org/10.1109/ECCEEurope67962.2026.11737849" target="_blank" rel="noopener noreferrer">Compact Filter Design of Electrosurgical Generators for Stable Tissue Cutting Under Wide Load Variations</a></span><span class="pub-meta">Minseob Lee, Junho Heo, Seonho Kim, <strong>Minseung Kim</strong>, Hyoungchul Shin, Changok Kim, and Eun S. Lee &mdash; <em>2026 Energy Conversion Congress &amp; Expo Europe (ECCE Europe)</em>, 2026.09.</span></div></div><div class="cv-pub-item"><div class="cv-pub-num">[C3]</div><div class="cv-pub-body"><span class="pub-title-text"><a href="https://doi.org/10.1109/ECCE-Asia63110.2025.11112328" target="_blank" rel="noopener noreferrer">Optimal Design of Planar Transformers for DAB Converters Based on Model-Free Reinforcement Learning</a></span><span class="pub-meta"><strong>Minseung Kim</strong>, and Eun S. Lee &mdash; <em>20th IEEE Energy Conversion Congress &amp; Expo (ECCE ASIA 2025)</em>, 2025.05.</span></div></div><div class="cv-pub-item"><div class="cv-pub-num">[C4]</div><div class="cv-pub-body"><span class="pub-title-text"><a href="https://doi.org/10.1049/icp.2024.2407" target="_blank" rel="noopener noreferrer">Islanding Detection Method for Grid-Forming Inverter by Reactive Power Injection</a></span><span class="pub-meta"><strong>Minseung Kim</strong>, and Eun S. Lee &mdash; <em>20th International Conference on AC and DC Power Transmission (ACDC 2024)</em>, 2024.07.</span></div></div><h3 class="cv-subsection">Domestic</h3><div class="cv-pub-item"><div class="cv-pub-num">[C5]</div><div class="cv-pub-body"><span class="pub-title-text"><a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12948461" target="_blank" rel="noopener noreferrer">인공신경망 대리모델 기반 CLLC 컨버터용 고주파 변압기 다목적 최적 설계 연구</a></span><span class="pub-meta"><strong>김민승</strong>, 전준혁, 권혁진, 이은수 &mdash; <em>전력전자학회 2026년도 전력전자학술대회</em>, 2026.07.</span></div></div><div class="cv-pub-item"><div class="cv-pub-num">[C6]</div><div class="cv-pub-body"><span class="pub-title-text"><a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12939082" target="_blank" rel="noopener noreferrer">위상 동기화 동기 정류기의 임피던스 변환을 이용한 무선전력전송 수신기 출력 전력 제어 연구</a></span><span class="pub-meta"><strong>김민승</strong>, 오준영, 이은수 &mdash; <em>2026년도 대한전기학회 하계학술대회</em>, 2026.07.</span></div></div><div class="cv-pub-item"><div class="cv-pub-num">[C7]</div><div class="cv-pub-body"><span class="pub-title-text"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=jCp59vcAAAAJ&amp;citation_for_view=jCp59vcAAAAJ:8k81kl-MbHgC" target="_blank" rel="noopener noreferrer">비정방 2D 루프코일 기반 3D 독립 자기장 집속 머신러닝 알고리즘 연구</a></span><span class="pub-meta"><strong>김민승</strong>, 이은수 &mdash; <em>전력전자학회 2025년도 추계학술대회</em>, 2025.12.</span></div></div><div class="cv-pub-item"><div class="cv-pub-num">[C8]</div><div class="cv-pub-body"><span class="pub-title-text"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=jCp59vcAAAAJ&amp;citation_for_view=jCp59vcAAAAJ:UebtZRa9Y70C" target="_blank" rel="noopener noreferrer">양방향 컨버터용 암 코어측 공극삽입형 통합변압기 설계 연구</a></span><span class="pub-meta">오연주, <strong>김민승</strong>, 허준호, 이은수 &mdash; <em>전력전자학회 2025년도 전력전자학술대회</em>, 2025.07.</span></div></div><div class="cv-pub-item"><div class="cv-pub-num">[C9]</div><div class="cv-pub-body"><span class="pub-title-text"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=jCp59vcAAAAJ&amp;citation_for_view=jCp59vcAAAAJ:hqOjcs7Dif8C" target="_blank" rel="noopener noreferrer">강화학습 기반 전기 수술용 모노폴라 전극의 코팅 구조에 따른 절단 메커니즘 특성 연구</a></span><span class="pub-meta">허준호, <strong>김민승</strong>, 최보환, 이은수 &mdash; <em>전력전자학회 2025년도 전력전자학술대회</em>, 2025.07.</span></div></div><div class="cv-pub-item"><div class="cv-pub-num">[C10]</div><div class="cv-pub-body"><span class="pub-title-text"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=jCp59vcAAAAJ&amp;citation_for_view=jCp59vcAAAAJ:Se3iqnhoufwC" target="_blank" rel="noopener noreferrer">기계학습 기반의 2D 루프코일 3축 분리 자기장 집속 연구</a></span><span class="pub-meta"><strong>김민승</strong>, 이은수 &mdash; <em>전력전자학회 2025년도 전력전자학술대회</em>, 2025.07.</span></div></div><div class="cv-pub-item"><div class="cv-pub-num">[C11]</div><div class="cv-pub-body"><span class="pub-title-text"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=jCp59vcAAAAJ&amp;citation_for_view=jCp59vcAAAAJ:Tyk-4Ss8FVUC" target="_blank" rel="noopener noreferrer">머신러닝을 활용한 2D 루프 코일 기반 자기장 집속(MFC) 기법</a></span><span class="pub-meta">김원구, <strong>김민승</strong>, 이은수 &mdash; <em>전력전자학회 2024년도 추계학술대회</em>, 2024.11.</span></div></div><div class="cv-pub-item"><div class="cv-pub-num">[C12]</div><div class="cv-pub-body"><span class="pub-title-text"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=jCp59vcAAAAJ&amp;citation_for_view=jCp59vcAAAAJ:YsMSGLbcyi4C" target="_blank" rel="noopener noreferrer">머신러닝 기반 DAB 컨버터용 평면 변압기 최적 설계 연구</a></span><span class="pub-meta">장호원, <strong>김민승</strong>, 이은수 &mdash; <em>전력전자학회 2024년도 전력전자학술대회</em>, 2024.07.</span></div></div><div class="cv-pub-item"><div class="cv-pub-num">[C13]</div><div class="cv-pub-body"><span class="pub-title-text"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=jCp59vcAAAAJ&amp;citation_for_view=jCp59vcAAAAJ:Y0pCki6q_DkC" target="_blank" rel="noopener noreferrer">무효전력 주입을 통한 그리드포밍 인버터의 단독운전 검출 방법</a></span><span class="pub-meta"><strong>김민승</strong>, 김현준, 이은수 &mdash; <em>전력전자학회 2024년도 전력전자학술대회</em>, 2024.07.</span></div></div><div class="cv-pub-item"><div class="cv-pub-num">[C14]</div><div class="cv-pub-body"><span class="pub-title-text"><a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11610865" target="_blank" rel="noopener noreferrer">DC 송배전을 위한 DC-DC 컨버터 기술 비교</a></span><span class="pub-meta"><strong>김민승</strong>, 이수형, 이재희 &mdash; <em>대한전기학회 추계학술대회</em>, 2023.10.</span></div></div><div class="cv-pub-item"><div class="cv-pub-num">[C15]</div><div class="cv-pub-body"><span class="pub-title-text">고장전류 고속 차단을 위한 모듈러 멀티레벨 컨버터 기반의 출력 커패시터 용량 최소화 연구</span><span class="pub-meta"><strong>김민승</strong>, 이수형 &mdash; <em>2023년도 대한전기학회 전력계통연구회 춘계학술대회</em>, 2023.04.</span></div></div><div class="cv-pub-item"><div class="cv-pub-num">[C16]</div><div class="cv-pub-body"><span class="pub-title-text"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=jCp59vcAAAAJ&amp;citation_for_view=jCp59vcAAAAJ:IjCSPb-OGe4C" target="_blank" rel="noopener noreferrer">마이크로그리드 전압/위상 유지를 위한 BESS/수전해 기반의 그리드 포밍 부하 구축</a></span><span class="pub-meta">박우성, <strong>김민승</strong>, 이수형 &mdash; <em>대한전기학회 하계학술대회</em>, 2022.07.</span></div></div></section><section class="cv-section"><h2 class="cv-section-title">Patents <span class="cv-count">(9 total: Registered 2, Applied 7)</span></h2><h3 class="cv-subsection">Registration</h3><div class="cv-patent-item"><div class="cv-patent-num">[P1]</div><div class="cv-patent-body"><span class="pub-title-text">양방향 컨버터에 적용되는 고주파 변압기와 고주파 변압기의 설계 방법</span><span class="pub-meta">이은규, 이은수, 최준범, <strong>김민승</strong>, 김재준, 표기현 &mdash; No. 10-2889946, 2025.11.19.</span></div></div><div class="cv-patent-item"><div class="cv-patent-num">[P2]</div><div class="cv-patent-body"><span class="pub-title-text">거리에 따른 개별 차량 맞춤형 신호등 시스템 및 방법</span><span class="pub-meta">이수형, <strong>김민승</strong> &mdash; No. 10-2652239, 2024.03.25.</span></div></div><h3 class="cv-subsection">Application</h3><div class="cv-patent-item"><div class="cv-patent-num">[P3]</div><div class="cv-patent-body"><span class="pub-title-text">시뮬레이션 데이터 기반 학습 모델을 이용한 전자기 소자의 설계 장치 및 방법</span><span class="pub-meta">전준혁, 이은수, <strong>김민승</strong> &mdash; No. 10-2026-0101133, 2026.06.04.</span></div></div><div class="cv-patent-item"><div class="cv-patent-num">[P4]</div><div class="cv-patent-body"><span class="pub-title-text">인공신경망을 이용한 자기장 집속 장치 및 방법</span><span class="pub-meta">이은수, <strong>김민승</strong> &mdash; No. 10-2026-0047881, 2026.03.17.</span></div></div><div class="cv-patent-item"><div class="cv-patent-num">[P5]</div><div class="cv-patent-body"><span class="pub-title-text">멀티 액티브 브릿지 컨버터용 통합 변압기</span><span class="pub-meta">이은수, <strong>김민승</strong>, 이슬, 이호준, 김소연, 이은규, 최준범, 최종석 &mdash; No. 10-2025-0055251, 2025.04.28.</span></div></div><div class="cv-patent-item"><div class="cv-patent-num">[P6]</div><div class="cv-patent-body"><span class="pub-title-text">EV 감지코일을 이용한 EV 정렬편차 감지장치 및 이를 이용한 감지방법</span><span class="pub-meta">이은수, <strong>김민승</strong>, 한동연 &mdash; No. 10-2024-0121737, 2024.09.06.</span></div></div><div class="cv-patent-item"><div class="cv-patent-num">[P7]</div><div class="cv-patent-body"><span class="pub-title-text">무효전력 주입을 기반으로 단독 운전을 검출하는 그리드포밍 인버터 및 단독운전 검출 방법</span><span class="pub-meta">이은규, 이은수, <strong>김민승</strong>, 최준범, 이호준 &mdash; No. 10-2024-0121301, 2024.09.06.</span></div></div><div class="cv-patent-item"><div class="cv-patent-num">[P8]</div><div class="cv-patent-body"><span class="pub-title-text">CCM 모드 비절연 양방향 DC 컨버터 및 그 제어방법</span><span class="pub-meta">이수형, <strong>김민승</strong>, 최동휘 &mdash; No. 10-2023-0139284, 2023.10.19.</span></div></div><div class="cv-patent-item"><div class="cv-patent-num">[P9]</div><div class="cv-patent-body"><span class="pub-title-text">차량 속도 및 거리 맞춤형 보조 신호등 시스템</span><span class="pub-meta">이수형, <strong>김민승</strong> &mdash; No. 10-2022-0121889, 2022.09.26.</span></div></div></section><section class="cv-section"><h2 class="cv-section-title">Academic Service</h2><div class="cv-activity-item"><div class="cv-service-role">Reviewer</div><div>IEEE Journal of Emerging and Selected Topics in Power Electronics</div></div><div class="cv-activity-item"><div class="cv-service-role">Reviewer</div><div>IEEE Transactions on Industrial Electronics</div></div><div class="cv-activity-item"><div class="cv-service-role">Reviewer</div><div>IEEE Access</div></div></section><section class="cv-section"><h2 class="cv-section-title">Academic Activities</h2><div class="cv-activity-item"><div class="cv-activity-date">2026.09.</div><div>2026 Energy Conversion Congress &amp; Expo Europe (ECCE Europe), Valencia, Spain<span class="badge oral">Oral</span><span class="badge poster">Poster</span></div></div><div class="cv-activity-item"><div class="cv-activity-date">2026.07.</div><div>2026년도 전력전자학술대회, 경주, 대한민국<span class="badge oral">Oral</span></div></div><div class="cv-activity-item"><div class="cv-activity-date">2026.07.</div><div>제57회 대한전기학회 하계학술대회, 평창, 대한민국<span class="badge oral">Oral</span></div></div><div class="cv-activity-item"><div class="cv-activity-date">2026.05.</div><div>The 10th International Power Electronics Conference (IPEC ECCE Asia 2026), Nagasaki, Japan</div></div><div class="cv-activity-item"><div class="cv-activity-date">2025.07.</div><div>2025년도 전력전자학술대회, 평창, 대한민국<span class="badge oral">Oral</span><span class="badge award">Award</span></div></div><div class="cv-activity-item"><div class="cv-activity-date">2025.05.</div><div>20th IEEE Energy Conversion Congress &amp; Expo (ECCE Asia 2025), Bengaluru, India<span class="badge oral">Oral</span></div></div><div class="cv-activity-item"><div class="cv-activity-date">2024.07.</div><div>20th International Conference on AC and DC Power Transmission (ACDC 2024), Shanghai, China<span class="badge oral">Oral</span></div></div><div class="cv-activity-item"><div class="cv-activity-date">2024.07.</div><div>2024년도 전력전자학술대회, 제주, 대한민국<span class="badge oral">Oral</span><span class="badge award">Award</span></div></div><div class="cv-activity-item"><div class="cv-activity-date">2023.10.</div><div>대한전기학회 추계학술대회, 제주, 대한민국<span class="badge poster">Poster</span></div></div><div class="cv-activity-item"><div class="cv-activity-date">2023.04.</div><div>대한전기학회 전력계통연구회 춘계학술대회, 제주, 대한민국<span class="badge poster">Poster</span><span class="badge award">Award</span></div></div><div class="cv-activity-item"><div class="cv-activity-date">2022.07.</div><div>제53회 대한전기학회 하계학술대회, 여수, 대한민국<span class="badge poster">Poster</span></div></div><div class="cv-activity-item"><div class="cv-activity-date">2022.04.</div><div>한국신재생에너지학회 춘계학술대회, 대구, 대한민국</div></div><div class="cv-activity-item"><div class="cv-activity-date">2022.02.</div><div>대한전기학회 전력기술부문회 동계세미나, 인천, 대한민국</div></div><div class="cv-activity-item"><div class="cv-activity-date">2021.11.</div><div>대한전기학회 전기기기 및 에너지변환시스템 부문회 추계학술대회, 경주, 대한민국</div></div></section></div>
+<div class="cv-doc" id="cv-doc-international" hidden><header class="cv-header"><h1 class="cv-name">Minseung Kim</h1><div class="cv-title-line">Ph.D. Student &middot; Department of Electrical and Electronic Engineering, Hanyang University</div><div class="cv-contact"><span>minseung224@hanyang.ac.kr</span><span>51 citations &middot; h-index 4 &middot; i10-index 2</span></div></header><section class="cv-section"><h2 class="cv-section-title">Education</h2><div class="cv-edu-item"><div class="cv-edu-period">2024.03. - Present</div><div class="cv-edu-body"><strong>Ph.D. in Electrical and Electronic Engineering</strong><span>Hanyang University</span></div></div><div class="cv-edu-item"><div class="cv-edu-period">2022.09. - 2024.02.</div><div class="cv-edu-body"><strong>M.S. in Electrical Engineering</strong><span>Mokpo National University</span></div></div><div class="cv-edu-item"><div class="cv-edu-period">2019.03. - 2022.08.</div><div class="cv-edu-body"><strong>B.S. in Electrical and Control Engineering</strong><span>Mokpo National University</span></div></div></section><section class="cv-section"><h2 class="cv-section-title">Experiences</h2><div class="cv-edu-item"><div class="cv-edu-period">2021.06. - 2021.08.</div><div class="cv-edu-body"><strong>Shinsung Industrial Electric Co., Ltd.</strong><span>Research Intern</span></div></div></section><section class="cv-section"><h2 class="cv-section-title">Research Interests</h2><div class="cv-interests">Power electronics, High-frequency transformers, Finite element method, Machine learning-based optimal design</div></section><section class="cv-section"><h2 class="cv-section-title">Journal Publications <span class="cv-count">(6 total)</span></h2><div class="cv-pub-item"><div class="cv-pub-num">[J1]</div><div class="cv-pub-body"><span class="pub-title-text"><a href="https://doi.org/10.1109/ACCESS.2026.3727462" target="_blank" rel="noopener noreferrer">Performance Analysis and Design Guidelines of Single and Multi-PA Driving Architectures for 5.8 GHz RF-Based Wireless Power Transfer Systems</a></span><span class="pub-meta">Kang M. Seo, <strong>Min S. Kim</strong>, Keon W. Kim, Moon Y. Kim and Eun S. Lee &mdash; <em>IEEE Access</em>, 2026.08.</span></div></div><div class="cv-pub-item"><div class="cv-pub-num">[J2]</div><div class="cv-pub-body"><span class="pub-title-text"><a href="https://doi.org/10.1109/TIE.2025.3613647" target="_blank" rel="noopener noreferrer">Feedforward Droop Control for Reactive Power Balancing in Grid-Forming Inverters With Line Impedance Compensation</a></span><span class="pub-meta">Hyun J. Kim, <strong>Min S. Kim</strong>, Ho J. Lee, and Eun S. Lee &mdash; <em>IEEE Transactions on Industrial Electronics</em>, 2025.11.</span></div></div><div class="cv-pub-item"><div class="cv-pub-num">[J3]</div><div class="cv-pub-body"><span class="pub-title-text"><a href="https://doi.org/10.1038/s41598-025-12578-3" target="_blank" rel="noopener noreferrer">A machine learning optimized Dielectric Ultra-focused Oscillatory (DUO) electrode for low temperature electrosurgery</a></span><span class="pub-meta">Bo H. Choi, Jun H. Heo, <strong>Min S. Kim</strong>, In S. Choi &amp; Eun S. Lee &mdash; <em>Scientific Reports</em>, 2025.07.</span></div></div><div class="cv-pub-item"><div class="cv-pub-num">[J4]</div><div class="cv-pub-body"><span class="pub-title-text"><a href="https://doi.org/10.1109/OJPEL.2025.3591640" target="_blank" rel="noopener noreferrer">Seamless Transition Control Method of Grid-connected Inverters under Unbalanced Voltage Conditions</a></span><span class="pub-meta">Hyun J. Kim, Ho J. Lee, <strong>Min S. Kim</strong>, and Eun S. Lee &mdash; <em>IEEE Open Journal of Power Electronics</em>, 2025.07.</span></div></div><div class="cv-pub-item"><div class="cv-pub-num">[J5]</div><div class="cv-pub-body"><span class="pub-title-text"><a href="https://doi.org/10.1109/TIE.2025.3549103" target="_blank" rel="noopener noreferrer">Enhanced Islanding Detection for GFM and GFL Inverters Using Negative Sequence Current Injection</a></span><span class="pub-meta">Hyun J. Kim, <strong>Min S. Kim</strong>, and Eun S. Lee &mdash; <em>IEEE Transactions on Industrial Electronics</em>, 2025.03.</span></div></div><div class="cv-pub-item"><div class="cv-pub-num">[J6]</div><div class="cv-pub-body"><span class="pub-title-text"><a href="https://doi.org/10.3390/en17040940" target="_blank" rel="noopener noreferrer">A DCM-Based Non-Isolated Step-Down DC Transformer</a></span><span class="pub-meta"><strong>Minseung Kim</strong>, Donghee Choi, and Soo Hyoung Lee &mdash; <em>MDPI Energies</em>, 2024.02.</span></div></div></section><section class="cv-section"><h2 class="cv-section-title">Conference Papers <span class="cv-count">(4 total)</span></h2><div class="cv-pub-item"><div class="cv-pub-num">[C1]</div><div class="cv-pub-body"><span class="pub-title-text"><a href="https://doi.org/10.1109/ECCEEurope67962.2026.11737751" target="_blank" rel="noopener noreferrer">Neural-Network-Assisted Multi-Objective Optimization of High-Frequency Transformers</a></span><span class="pub-meta"><strong>Minseung Kim</strong>, Joon H. Jeon, and Eun S. Lee &mdash; <em>2026 Energy Conversion Congress &amp; Expo Europe (ECCE Europe)</em>, 2026.09.</span></div></div><div class="cv-pub-item"><div class="cv-pub-num">[C2]</div><div class="cv-pub-body"><span class="pub-title-text"><a href="https://doi.org/10.1109/ECCEEurope67962.2026.11737849" target="_blank" rel="noopener noreferrer">Compact Filter Design of Electrosurgical Generators for Stable Tissue Cutting Under Wide Load Variations</a></span><span class="pub-meta">Minseob Lee, Junho Heo, Seonho Kim, <strong>Minseung Kim</strong>, Hyoungchul Shin, Changok Kim, and Eun S. Lee &mdash; <em>2026 Energy Conversion Congress &amp; Expo Europe (ECCE Europe)</em>, 2026.09.</span></div></div><div class="cv-pub-item"><div class="cv-pub-num">[C3]</div><div class="cv-pub-body"><span class="pub-title-text"><a href="https://doi.org/10.1109/ECCE-Asia63110.2025.11112328" target="_blank" rel="noopener noreferrer">Optimal Design of Planar Transformers for DAB Converters Based on Model-Free Reinforcement Learning</a></span><span class="pub-meta"><strong>Minseung Kim</strong>, and Eun S. Lee &mdash; <em>20th IEEE Energy Conversion Congress &amp; Expo (ECCE ASIA 2025)</em>, 2025.05.</span></div></div><div class="cv-pub-item"><div class="cv-pub-num">[C4]</div><div class="cv-pub-body"><span class="pub-title-text"><a href="https://doi.org/10.1049/icp.2024.2407" target="_blank" rel="noopener noreferrer">Islanding Detection Method for Grid-Forming Inverter by Reactive Power Injection</a></span><span class="pub-meta"><strong>Minseung Kim</strong>, and Eun S. Lee &mdash; <em>20th International Conference on AC and DC Power Transmission (ACDC 2024)</em>, 2024.07.</span></div></div></section><section class="cv-section"><h2 class="cv-section-title">Academic Service</h2><div class="cv-activity-item"><div class="cv-service-role">Reviewer</div><div>IEEE Journal of Emerging and Selected Topics in Power Electronics</div></div><div class="cv-activity-item"><div class="cv-service-role">Reviewer</div><div>IEEE Transactions on Industrial Electronics</div></div><div class="cv-activity-item"><div class="cv-service-role">Reviewer</div><div>IEEE Access</div></div></section><section class="cv-section"><h2 class="cv-section-title">Academic Activities</h2><div class="cv-activity-item"><div class="cv-activity-date">2026.09.</div><div>2026 Energy Conversion Congress &amp; Expo Europe (ECCE Europe), Valencia, Spain<span class="badge oral">Oral</span><span class="badge poster">Poster</span></div></div><div class="cv-activity-item"><div class="cv-activity-date">2026.07.</div><div>The Korean Institute of Power Electronics 2026 Annual Conference, Gyeongju, South Korea<span class="badge oral">Oral</span></div></div><div class="cv-activity-item"><div class="cv-activity-date">2026.07.</div><div>The 57th Korean Institute of Electrical Engineers Summer Conference, Pyeongchang, South Korea<span class="badge oral">Oral</span></div></div><div class="cv-activity-item"><div class="cv-activity-date">2026.05.</div><div>The 10th International Power Electronics Conference (IPEC ECCE Asia 2026), Nagasaki, Japan</div></div><div class="cv-activity-item"><div class="cv-activity-date">2025.07.</div><div>The Korean Institute of Power Electronics 2025 Annual Conference, Pyeongchang, South Korea<span class="badge oral">Oral</span><span class="badge award">Award</span></div></div><div class="cv-activity-item"><div class="cv-activity-date">2025.05.</div><div>20th IEEE Energy Conversion Congress &amp; Expo (ECCE Asia 2025), Bengaluru, India<span class="badge oral">Oral</span></div></div><div class="cv-activity-item"><div class="cv-activity-date">2024.07.</div><div>20th International Conference on AC and DC Power Transmission (ACDC 2024), Shanghai, China<span class="badge oral">Oral</span></div></div><div class="cv-activity-item"><div class="cv-activity-date">2024.07.</div><div>The Korean Institute of Power Electronics 2024 Annual Conference, Jeju, South Korea<span class="badge oral">Oral</span><span class="badge award">Award</span></div></div><div class="cv-activity-item"><div class="cv-activity-date">2023.10.</div><div>The Korean Institute of Electrical Engineers Fall Conference, Jeju, South Korea<span class="badge poster">Poster</span></div></div><div class="cv-activity-item"><div class="cv-activity-date">2023.04.</div><div>The Korean Institute of Electrical Engineers Power System Research Society Spring Conference, Jeju, South Korea<span class="badge poster">Poster</span><span class="badge award">Award</span></div></div><div class="cv-activity-item"><div class="cv-activity-date">2022.07.</div><div>The 53th Korean Institute of Electrical Engineers Summer Conference, Yeosu, South Korea<span class="badge poster">Poster</span></div></div><div class="cv-activity-item"><div class="cv-activity-date">2022.04.</div><div>Korean Society for New and Renewable Energy Spring Conference, Daegu, South Korea</div></div><div class="cv-activity-item"><div class="cv-activity-date">2022.02.</div><div>The Korean Institute of Electrical Engineers Power Technology Division Winter Seminar, Incheon, South Korea</div></div><div class="cv-activity-item"><div class="cv-activity-date">2021.11.</div><div>The Korean Institute of Electrical Engineers Electric Machinery and Energy Conversion Systems Division Fall Conference, Gyeongju, South Korea</div></div></section></div>
+<!--/BUILD:body-->
         </div>
     </main>
 
@@ -424,254 +446,32 @@
     <script>
         initSite();
 
-        // --- Korean -> official English translations for domestic academic activities ---
-        const ACADEMIC_ACTIVITY_TRANSLATIONS = [
-            [/전력전자학회 (\d+)년도 전력전자학술대회/, 'The Korean Institute of Power Electronics $1 Annual Conference'],
-            [/전력전자학회 (\d+)년도 추계학술대회/, 'The Korean Institute of Power Electronics $1 Fall Conference'],
-            [/(\d+)년도 전력전자학술대회/, 'The Korean Institute of Power Electronics $1 Annual Conference'],
-            [/(\d+)년도 추계학술대회/, 'The Korean Institute of Power Electronics $1 Fall Conference'],
-            [/제(\d+)회 대한전기학회 하계학술대회/, 'The $1th Korean Institute of Electrical Engineers Summer Conference'],
-            [/대한전기학회 하계학술대회/, 'The Korean Institute of Electrical Engineers Summer Conference'],
-            [/대한전기학회 추계학술대회/, 'The Korean Institute of Electrical Engineers Fall Conference'],
-            [/대한전기학회 전력계통연구회 춘계학술대회/, 'The Korean Institute of Electrical Engineers Power System Research Society Spring Conference'],
-            [/대한전기학회 전력기술부문회 동계세미나/, 'The Korean Institute of Electrical Engineers Power Technology Division Winter Seminar'],
-            [/대한전기학회 전기기기 및 에너지변환시스템 부문회 추계학술대회/, 'The Korean Institute of Electrical Engineers Electric Machinery and Energy Conversion Systems Division Fall Conference'],
-            [/한국신재생에너지학회 춘계학술대회/, 'Korean Society for New and Renewable Energy Spring Conference'],
-            [/한국신재생에너지학회/, 'Korean Society for New and Renewable Energy'],
-            [/대한전기학회/, 'The Korean Institute of Electrical Engineers'],
-            [/경주/, 'Gyeongju'],
-            [/평창/, 'Pyeongchang'],
-            [/제주/, 'Jeju'],
-            [/여수/, 'Yeosu'],
-            [/대구/, 'Daegu'],
-            [/인천/, 'Incheon'],
-            [/대한민국/, 'South Korea'],
-        ];
+        // Both CV versions are pre-rendered by scripts/build.py; this only switches between them.
+        const docs = {
+            domestic: document.getElementById('cv-doc-domestic'),
+            international: document.getElementById('cv-doc-international'),
+        };
+        const toggle = document.getElementById('cv-mode-toggle');
+        const printBtn = document.getElementById('cv-print');
 
-        function translateAcademicActivity(description) {
-            let result = description;
-            for (const [pattern, replacement] of ACADEMIC_ACTIVITY_TRANSLATIONS) {
-                result = result.replace(pattern, replacement);
-            }
-            return result;
+        function setMode(mode) {
+            if (!docs[mode]) mode = 'domestic';
+            for (const key in docs) docs[key].hidden = key !== mode;
+            toggle.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+            try { localStorage.setItem('cvMode', mode); } catch (e) { /* storage unavailable */ }
         }
 
-        // Strips a trailing Korean parenthetical, e.g. "Hanyang University (한양대학교)" -> "Hanyang University"
-        function stripKoreanParen(str) {
-            return str.replace(/\s*\([^()]*[가-힣][^()]*\)\s*$/, '');
-        }
+        let saved = 'domestic';
+        try { saved = localStorage.getItem('cvMode') || 'domestic'; } catch (e) { /* storage unavailable */ }
+        toggle.hidden = false;
+        printBtn.hidden = false;
+        setMode(saved);
 
-        // --- Mode state (persisted) ---
-        let cvMode = localStorage.getItem('cvMode') || 'domestic';
-        let cvData = null;
-
-        Promise.all([
-            fetch('../data/profile.json').then(r => r.json()),
-            fetch('../data/journals.json').then(r => r.json()),
-            fetch('../data/conferences.json').then(r => r.json()),
-            fetch('../data/patents.json').then(r => r.json()),
-            fetch('../data/scholar.json').then(r => r.json()).catch(() => null),
-        ]).then(([profile, journals, conferences, patents, scholar]) => {
-            cvData = { profile, journals, conferences, patents };
-            window.scholarData = scholar;
-            updateToggleUI();
-            renderCV(profile, journals, conferences, patents, cvMode);
-        });
-
-        function updateToggleUI() {
-            document.querySelectorAll('#cv-mode-toggle button').forEach(btn => {
-                btn.classList.toggle('active', btn.dataset.mode === cvMode);
-            });
-        }
-
-        document.getElementById('cv-mode-toggle').addEventListener('click', (e) => {
+        toggle.addEventListener('click', e => {
             const btn = e.target.closest('button[data-mode]');
-            if (!btn || !cvData) return;
-            cvMode = btn.dataset.mode;
-            localStorage.setItem('cvMode', cvMode);
-            updateToggleUI();
-            renderCV(cvData.profile, cvData.journals, cvData.conferences, cvData.patents, cvMode);
+            if (btn) setMode(btn.dataset.mode);
         });
-
-        function renderCV(profile, journals, conferences, patents, mode) {
-            const isIntl = mode === 'international';
-            // --- Header ---
-            const linksHtml = profile.links.map(l =>
-                `<a href="${safeUrl(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)}</a>`
-            ).join(' · ');
-
-            // --- Education ---
-            const eduHtml = profile.education.map(e => `
-                <div class="cv-edu-item">
-                    <div class="cv-edu-period">${escapeHtml(e.period)}</div>
-                    <div class="cv-edu-body">
-                        <strong>${escapeHtml(e.degree)}</strong>
-                        <span>${escapeHtml(isIntl ? stripKoreanParen(e.institution) : e.institution)}</span>
-                    </div>
-                </div>
-            `).join('');
-
-            // --- Experiences ---
-            const expHtml = profile.experiences.map(e => `
-                <div class="cv-edu-item">
-                    <div class="cv-edu-period">${escapeHtml(e.period)}</div>
-                    <div class="cv-edu-body">
-                        <strong>${escapeHtml(e.company)}</strong>
-                        <span>${escapeHtml(e.title)}</span>
-                    </div>
-                </div>
-            `).join('');
-
-            // --- Research Interests ---
-            const interestsHtml = `<div class="cv-interests">${escapeHtml(profile.research_interests.join(', '))}</div>`;
-
-            // --- Publications (numbered in reverse order per category) ---
-            function renderCVPubs(items, prefix, globalOffset) {
-                return items.map((item, i) => {
-                    const num = globalOffset + i + 1;
-                    const authorsHtml = highlightAuthor(item.authors, item.highlight);
-                    const titleHtml = item.url
-                        ? `<a href="${safeUrl(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a>`
-                        : escapeHtml(item.title);
-                    return `
-                        <div class="cv-pub-item">
-                            <div class="cv-pub-num">[${prefix}${num}]</div>
-                            <div class="cv-pub-body">
-                                <span class="pub-title-text">${titleHtml}</span>
-                                <span class="pub-meta">${authorsHtml} — <em>${escapeHtml(item.venue)}</em>, ${escapeHtml(item.date)}</span>
-                            </div>
-                        </div>`;
-                }).join('');
-            }
-
-            const sciHtml = renderCVPubs(journals.sci, 'J', 0);
-            const kciHtml = renderCVPubs(journals.kci, 'J', journals.sci.length);
-            const intlConfHtml = renderCVPubs(conferences.international, 'C', 0);
-            const domConfHtml = renderCVPubs(conferences.domestic, 'C', conferences.international.length);
-
-            const journalTotal = isIntl ? journals.sci.length : journals.sci.length + journals.kci.length;
-            const confTotal = isIntl ? conferences.international.length : conferences.international.length + conferences.domestic.length;
-
-            // --- Patents ---
-            function renderCVPatents(items, prefix, globalOffset) {
-                return items.map((item, i) => {
-                    const num = globalOffset + i + 1;
-                    const authorsHtml = highlightAuthor(item.authors, item.highlight);
-                    return `
-                        <div class="cv-patent-item">
-                            <div class="cv-patent-num">[${prefix}${num}]</div>
-                            <div class="cv-patent-body">
-                                <span class="pub-title-text">${escapeHtml(item.title)}</span>
-                                <span class="pub-meta">${authorsHtml} — No. ${escapeHtml(item.number)}, ${escapeHtml(item.date)}</span>
-                            </div>
-                        </div>`;
-                }).join('');
-            }
-
-            const regPatentHtml = renderCVPatents(patents.registration, 'P', 0);
-            const appPatentHtml = renderCVPatents(patents.application, 'P', patents.registration.length);
-
-            // --- Academic Service ---
-            const serviceHtml = profile.academic_service.map(s =>
-                `<div class="cv-activity-item">
-                    <div class="cv-service-role">${escapeHtml(s.role)}</div>
-                    <div>${escapeHtml(s.journal)}</div>
-                </div>`
-            ).join('');
-
-            // --- Academic Activities ---
-            const activitiesHtml = profile.academic_activities.map(a => {
-                const badges = renderBadges(a.badges);
-                const description = isIntl ? translateAcademicActivity(a.description) : a.description;
-                return `
-                    <div class="cv-activity-item">
-                        <div class="cv-activity-date">${escapeHtml(a.date)}</div>
-                        <div>${escapeHtml(description)}${badges}</div>
-                    </div>`;
-            }).join('');
-
-            // --- Assemble ---
-            document.getElementById('cv-doc').innerHTML = `
-                <div class="cv-header">
-                    <div class="cv-name">${escapeHtml(isIntl ? profile.name : `${profile.name} (${profile.name_ko})`)}</div>
-                    <div class="cv-title-line">${escapeHtml(profile.title)} · ${escapeHtml(profile.affiliation)}</div>
-                    <div class="cv-contact">
-                        <span>${escapeHtml(profile.email)}</span>
-                        ${window.scholarData
-                            ? `<span>${escapeHtml(window.scholarData.citations)} citations · h-index ${escapeHtml(window.scholarData.h_index)} · i10-index ${escapeHtml(window.scholarData.i10_index)}</span>`
-                            : linksHtml}
-                    </div>
-                </div>
-
-                <div class="cv-section">
-                    <div class="cv-section-title">Education</div>
-                    ${eduHtml}
-                </div>
-
-                <div class="cv-section">
-                    <div class="cv-section-title">Experiences</div>
-                    ${expHtml}
-                </div>
-
-                <div class="cv-section">
-                    <div class="cv-section-title">Research Interests</div>
-                    ${interestsHtml}
-                </div>
-
-                <div class="cv-section">
-                    <div class="cv-section-title">
-                        Journal Publications
-                        <span style="font-weight:400; font-size:0.85rem; text-transform:none; letter-spacing:0;">
-                            ${isIntl
-                                ? `(${journalTotal} total: SCI ${journals.sci.length})`
-                                : `(${journalTotal} total: SCI ${journals.sci.length}, KCI ${journals.kci.length})`}
-                        </span>
-                    </div>
-                    ${isIntl ? '' : '<div class="cv-subsection">SCI</div>'}
-                    ${sciHtml}
-                    ${isIntl ? '' : `<div class="cv-subsection">KCI</div>${kciHtml}`}
-                </div>
-
-                <div class="cv-section">
-                    <div class="cv-section-title">
-                        Conference Papers
-                        <span style="font-weight:400; font-size:0.85rem; text-transform:none; letter-spacing:0;">
-                            ${isIntl
-                                ? `(${confTotal} total: International ${conferences.international.length})`
-                                : `(${confTotal} total: International ${conferences.international.length}, Domestic ${conferences.domestic.length})`}
-                        </span>
-                    </div>
-                    ${isIntl ? '' : '<div class="cv-subsection">International</div>'}
-                    ${intlConfHtml}
-                    ${isIntl ? '' : `<div class="cv-subsection">Domestic</div>${domConfHtml}`}
-                </div>
-
-                ${isIntl ? '' : `
-                <div class="cv-section">
-                    <div class="cv-section-title">
-                        Patents
-                        <span style="font-weight:400; font-size:0.85rem; text-transform:none; letter-spacing:0;">
-                            (${patents.registration.length + patents.application.length} total:
-                            Registered ${patents.registration.length}, Applied ${patents.application.length})
-                        </span>
-                    </div>
-                    <div class="cv-subsection">Registration</div>
-                    ${regPatentHtml}
-                    <div class="cv-subsection">Application</div>
-                    ${appPatentHtml}
-                </div>`}
-
-                <div class="cv-section">
-                    <div class="cv-section-title">Academic Service</div>
-                    ${serviceHtml}
-                </div>
-
-                <div class="cv-section">
-                    <div class="cv-section-title">Academic Activities</div>
-                    ${activitiesHtml}
-                </div>
-            `;
-        }
+        printBtn.addEventListener('click', () => window.print());
     </script>
 </body>
 

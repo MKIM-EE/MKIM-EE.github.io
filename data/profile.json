@@ -6,10 +6,10 @@
   "email": "minseung224@hanyang.ac.kr",
   "photo": "assets/images/mkim.jpg",
   "research_interests": [
-    "Power Electronics",
-    "High-Frequency Transformer",
-    "Machine Learning",
-    "Finite Element Method"
+    "Power electronics",
+    "High-frequency transformers",
+    "Finite element method",
+    "Machine learning-based optimal design"
   ],
   "links": [
     {
@@ -108,7 +108,7 @@
     },
     {
       "date": "2025.05.",
-      "description": "20th IEEE Energy Conversion Congress & Expo (ECCE Asia 2025), Bangaluru, India",
+      "description": "20th IEEE Energy Conversion Congress & Expo (ECCE Asia 2025), Bengaluru, India",
       "badges": [
         "oral"
       ]

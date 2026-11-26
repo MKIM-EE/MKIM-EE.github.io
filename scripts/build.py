@@ -8,8 +8,8 @@ Generated files:
     index.html, research/index.html, publications/index.html, patents/index.html, 404.html, sitemap.xml
     journals/index.html, conferences/index.html  (redirects to /publications/)
 Partly generated:
-    cv/index.html   (header and footer blocks between <!--BUILD:...--> markers; the CV body is
-                     rendered in the browser from the same JSON files)
+    cv/index.html   (header, footer and both CV bodies between <!--BUILD:...--> markers;
+                     the page's own CSS/JS is hand-written and only toggles Domestic/International)
 """
 import json
 import re
@@ -164,7 +164,8 @@ def group_by_role(services):
 # ---------- pages ----------
 def build_home(prof, sc):
     name_ko = f' <br><span class="ko">{esc(prof["name_ko"])}</span>' if prof.get("name_ko") else ""
-    lede = f'{prof["title"]}, {prof["affiliation"]}'
+    lede = f'{esc(prof["title"])}<br>{esc(prof["affiliation"])}'
+    interests = esc("; ".join(prof["research_interests"]))
     tagline = (f'<p class="lede" style="margin-top:10px">{esc(prof["tagline"])}</p>'
                if prof.get("tagline") else "")
     links = "".join(
@@ -191,12 +192,16 @@ def build_home(prof, sc):
 
     body = f"""<section class="hero"><div>
 <h1 class="name">{esc(prof["name"])}{name_ko}</h1>
-<p class="lede">{esc(lede)}</p>
+<p class="lede">{lede}</p>
 {tagline}
 {stats}
 <p class="contact"><a class="u" href="mailto:{esc(prof["email"])}">{esc(prof["email"])}</a>{links}</p>
 </div>
 <img class="photo" src="{esc(prof["photo"])}" alt="{esc(prof["name"])}" width="120" height="150"></section>
+
+<section class="row"><h2 class="label">Research<br>interests</h2><div>
+<div class="item"><div class="t" style="font-weight:500">{interests}</div></div>
+</div></section>
 
 <section class="row"><h2 class="label">Education</h2><div>
 {edu}
@@ -361,17 +366,142 @@ def fill(path, blocks):
     print("built", path)
 
 
+# ---------- CV body (both language versions are pre-rendered; JS only toggles) ----------
+ACTIVITY_EN = [  # Korean -> English for domestic conferences in the international CV
+    (r"전력전자학회 (\d+)년도 전력전자학술대회", r"The Korean Institute of Power Electronics \1 Annual Conference"),
+    (r"전력전자학회 (\d+)년도 추계학술대회", r"The Korean Institute of Power Electronics \1 Fall Conference"),
+    (r"(\d+)년도 전력전자학술대회", r"The Korean Institute of Power Electronics \1 Annual Conference"),
+    (r"(\d+)년도 추계학술대회", r"The Korean Institute of Power Electronics \1 Fall Conference"),
+    (r"제(\d+)회 대한전기학회 하계학술대회", r"The \1th Korean Institute of Electrical Engineers Summer Conference"),
+    (r"대한전기학회 하계학술대회", "The Korean Institute of Electrical Engineers Summer Conference"),
+    (r"대한전기학회 추계학술대회", "The Korean Institute of Electrical Engineers Fall Conference"),
+    (r"대한전기학회 전력계통연구회 춘계학술대회", "The Korean Institute of Electrical Engineers Power System Research Society Spring Conference"),
+    (r"대한전기학회 전력기술부문회 동계세미나", "The Korean Institute of Electrical Engineers Power Technology Division Winter Seminar"),
+    (r"대한전기학회 전기기기 및 에너지변환시스템 부문회 추계학술대회",
+     "The Korean Institute of Electrical Engineers Electric Machinery and Energy Conversion Systems Division Fall Conference"),
+    (r"한국신재생에너지학회 춘계학술대회", "Korean Society for New and Renewable Energy Spring Conference"),
+    (r"한국신재생에너지학회", "Korean Society for New and Renewable Energy"),
+    (r"대한전기학회", "The Korean Institute of Electrical Engineers"),
+    (r"경주", "Gyeongju"), (r"평창", "Pyeongchang"), (r"제주", "Jeju"), (r"여수", "Yeosu"),
+    (r"대구", "Daegu"), (r"인천", "Incheon"), (r"대한민국", "South Korea"),
+]
+
+
+def to_english(text):
+    for pat, rep in ACTIVITY_EN:
+        text = re.sub(pat, rep, text)
+    return text
+
+
+def strip_ko_paren(s):
+    return re.sub(r"\s*\([^()]*[가-힣][^()]*\)\s*$", "", s)
+
+
+def cv_pubs(items, prefix, offset):
+    out = []
+    for i, it in enumerate(items):
+        title = (f'<a href="{esc(it["url"])}" target="_blank" rel="noopener noreferrer">{esc(it["title"])}</a>'
+                 if it.get("url") else esc(it["title"]))
+        out.append(
+            f'<div class="cv-pub-item"><div class="cv-pub-num">[{prefix}{offset + i + 1}]</div><div class="cv-pub-body">'
+            f'<span class="pub-title-text">{title}</span>'
+            f'<span class="pub-meta">{highlight(it["authors"], it.get("highlight"))} &mdash; '
+            f'<em>{esc(it["venue"])}</em>, {esc(it["date"])}</span></div></div>')
+    return "".join(out)
+
+
+def cv_patents(items, offset):
+    return "".join(
+        f'<div class="cv-patent-item"><div class="cv-patent-num">[P{offset + i + 1}]</div><div class="cv-patent-body">'
+        f'<span class="pub-title-text">{esc(it["title"])}</span>'
+        f'<span class="pub-meta">{highlight(it["authors"], it.get("highlight"))} &mdash; '
+        f'No. {esc(it["number"])}, {esc(it["date"])}</span></div></div>'
+        for i, it in enumerate(items))
+
+
+def cv_section(title, inner, count=""):
+    c = f' <span class="cv-count">{count}</span>' if count else ""
+    return f'<section class="cv-section"><h2 class="cv-section-title">{title}{c}</h2>{inner}</section>'
+
+
+def cv_doc(prof, jr, conf, pat, sc, intl):
+    def row(period, strong, sub):
+        return (f'<div class="cv-edu-item"><div class="cv-edu-period">{esc(period)}</div>'
+                f'<div class="cv-edu-body"><strong>{esc(strong)}</strong><span>{esc(sub)}</span></div></div>')
+
+    name = prof["name"] if intl else f'{prof["name"]} ({prof["name_ko"]})'
+    if sc:
+        stats = (f'<span>{esc(sc["citations"])} citations &middot; h-index {esc(sc["h_index"])} '
+                 f'&middot; i10-index {esc(sc["i10_index"])}</span>')
+    else:
+        stats = " &middot; ".join(
+            f'<a href="{esc(l["url"])}" target="_blank" rel="noopener noreferrer">{esc(l["label"])}</a>'
+            for l in prof["links"])
+    header_html = (
+        f'<header class="cv-header"><h1 class="cv-name">{esc(name)}</h1>'
+        f'<div class="cv-title-line">{esc(prof["title"])} &middot; {esc(prof["affiliation"])}</div>'
+        f'<div class="cv-contact"><span>{esc(prof["email"])}</span>{stats}</div></header>')
+
+    edu = "".join(row(e["period"], e["degree"], strip_ko_paren(e["institution"]) if intl else e["institution"])
+                  for e in prof["education"])
+    exp = "".join(row(e["period"], e["company"], e["title"]) for e in prof["experiences"])
+    interests = f'<div class="cv-interests">{esc(", ".join(prof["research_interests"]))}</div>'
+
+    sci, kci = jr["sci"], jr["kci"]
+    ci, cd = conf["international"], conf["domestic"]
+    if intl:
+        jr_html = cv_section("Journal Publications", cv_pubs(sci, "J", 0), f"({len(sci)} total)")
+        cf_html = cv_section("Conference Papers", cv_pubs(ci, "C", 0), f"({len(ci)} total)")
+        pt_html = ""
+    else:
+        jr_html = cv_section(
+            "Journal Publications",
+            f'<h3 class="cv-subsection">SCI</h3>{cv_pubs(sci, "J", 0)}'
+            f'<h3 class="cv-subsection">KCI</h3>{cv_pubs(kci, "J", len(sci))}',
+            f"({len(sci) + len(kci)} total: SCI {len(sci)}, KCI {len(kci)})")
+        cf_html = cv_section(
+            "Conference Papers",
+            f'<h3 class="cv-subsection">International</h3>{cv_pubs(ci, "C", 0)}'
+            f'<h3 class="cv-subsection">Domestic</h3>{cv_pubs(cd, "C", len(ci))}',
+            f"({len(ci) + len(cd)} total: International {len(ci)}, Domestic {len(cd)})")
+        reg, app = pat["registration"], pat["application"]
+        pt_html = cv_section(
+            "Patents",
+            f'<h3 class="cv-subsection">Registration</h3>{cv_patents(reg, 0)}'
+            f'<h3 class="cv-subsection">Application</h3>{cv_patents(app, len(reg))}',
+            f"({len(reg) + len(app)} total: Registered {len(reg)}, Applied {len(app)})")
+
+    svc = "".join(
+        f'<div class="cv-activity-item"><div class="cv-service-role">{esc(s["role"])}</div><div>{esc(s["journal"])}</div></div>'
+        for s in prof["academic_service"])
+    acts = "".join(
+        f'<div class="cv-activity-item"><div class="cv-activity-date">{esc(a["date"])}</div>'
+        f'<div>{esc(to_english(a["description"]) if intl else a["description"])}{badges(a.get("badges"))}</div></div>'
+        for a in prof["academic_activities"])
+
+    return (header_html + cv_section("Education", edu) + cv_section("Experiences", exp)
+            + cv_section("Research Interests", interests) + jr_html + cf_html + pt_html
+            + cv_section("Academic Service", svc) + cv_section("Academic Activities", acts))
+
+
+def cv_body(prof, jr, conf, pat, sc):
+    return (f'<div class="cv-doc" id="cv-doc-domestic">{cv_doc(prof, jr, conf, pat, sc, False)}</div>\n'
+            f'<div class="cv-doc" id="cv-doc-international" hidden>{cv_doc(prof, jr, conf, pat, sc, True)}</div>')
+
+
 def main():
     prof, jr, conf, pat, res = (load(f) for f in
                                 ("profile.json", "journals.json", "conferences.json", "patents.json", "research.json"))
-    build_home(prof, load("scholar.json"))
+    sc = load("scholar.json")
+    build_home(prof, sc)
     build_research(res)
     build_publications(jr, conf)
     build_patents(pat)
     build_redirects()
     build_404()
     build_sitemap()
-    fill("cv/index.html", {"header": header("cv", "../"), "footer": footer()})
+    fill("cv/index.html", {"header": header("cv", "../"), "footer": footer(),
+                           "body": cv_body(prof, jr, conf, pat, sc)})
 
 
 if __name__ == "__main__":
