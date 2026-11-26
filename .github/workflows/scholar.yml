@@ -17,15 +17,19 @@ jobs:
         with:
           python-version: "3.12"
       - name: Fetch Scholar metrics (keeps old data on failure)
-        run: python scripts/fetch_scholar.py || echo "fetch failed; keeping previous data"
+        # Failure is shown only as a warning annotation in the Actions run summary,
+        # never on the website. Previous values stay in place.
+        run: |
+          python scripts/fetch_scholar.py || echo "::warning title=Scholar fetch failed::keeping previous data"
       - name: Rebuild pre-rendered HTML
         run: python scripts/build.py
       - name: Commit if changed
         run: |
-          if [ -n "$(git status --porcelain)" ]; then
+          FILES="data/scholar.json index.html research/index.html journals/index.html conferences/index.html patents/index.html"
+          if ! git diff --quiet -- $FILES; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -A
+            git add -- $FILES
             git commit -m "Update Google Scholar metrics"
             git push
           fi

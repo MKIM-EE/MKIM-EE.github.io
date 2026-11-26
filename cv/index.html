@@ -501,16 +501,16 @@
             const isIntl = mode === 'international';
             // --- Header ---
             const linksHtml = profile.links.map(l =>
-                `<a href="${l.url}" target="_blank">${l.label}</a>`
+                `<a href="${safeUrl(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)}</a>`
             ).join(' · ');
 
             // --- Education ---
             const eduHtml = profile.education.map(e => `
                 <div class="cv-edu-item">
-                    <div class="cv-edu-period">${e.period}</div>
+                    <div class="cv-edu-period">${escapeHtml(e.period)}</div>
                     <div class="cv-edu-body">
-                        <strong>${e.degree}</strong>
-                        <span>${isIntl ? stripKoreanParen(e.institution) : e.institution}</span>
+                        <strong>${escapeHtml(e.degree)}</strong>
+                        <span>${escapeHtml(isIntl ? stripKoreanParen(e.institution) : e.institution)}</span>
                     </div>
                 </div>
             `).join('');
@@ -518,16 +518,16 @@
             // --- Experiences ---
             const expHtml = profile.experiences.map(e => `
                 <div class="cv-edu-item">
-                    <div class="cv-edu-period">${e.period}</div>
+                    <div class="cv-edu-period">${escapeHtml(e.period)}</div>
                     <div class="cv-edu-body">
-                        <strong>${e.company}</strong>
-                        <span>${e.title}</span>
+                        <strong>${escapeHtml(e.company)}</strong>
+                        <span>${escapeHtml(e.title)}</span>
                     </div>
                 </div>
             `).join('');
 
             // --- Research Interests ---
-            const interestsHtml = `<div class="cv-interests">${profile.research_interests.join(', ')}</div>`;
+            const interestsHtml = `<div class="cv-interests">${escapeHtml(profile.research_interests.join(', '))}</div>`;
 
             // --- Publications (numbered in reverse order per category) ---
             function renderCVPubs(items, prefix, globalOffset) {
@@ -535,14 +535,14 @@
                     const num = globalOffset + i + 1;
                     const authorsHtml = highlightAuthor(item.authors, item.highlight);
                     const titleHtml = item.url
-                        ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer">${item.title}</a>`
-                        : item.title;
+                        ? `<a href="${safeUrl(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a>`
+                        : escapeHtml(item.title);
                     return `
                         <div class="cv-pub-item">
                             <div class="cv-pub-num">[${prefix}${num}]</div>
                             <div class="cv-pub-body">
                                 <span class="pub-title-text">${titleHtml}</span>
-                                <span class="pub-meta">${authorsHtml} — <em>${item.venue}</em>, ${item.date}</span>
+                                <span class="pub-meta">${authorsHtml} — <em>${escapeHtml(item.venue)}</em>, ${escapeHtml(item.date)}</span>
                             </div>
                         </div>`;
                 }).join('');
@@ -565,8 +565,8 @@
                         <div class="cv-patent-item">
                             <div class="cv-patent-num">[${prefix}${num}]</div>
                             <div class="cv-patent-body">
-                                <span class="pub-title-text">${item.title}</span>
-                                <span class="pub-meta">${authorsHtml} — No. ${item.number}, ${item.date}</span>
+                                <span class="pub-title-text">${escapeHtml(item.title)}</span>
+                                <span class="pub-meta">${authorsHtml} — No. ${escapeHtml(item.number)}, ${escapeHtml(item.date)}</span>
                             </div>
                         </div>`;
                 }).join('');
@@ -578,8 +578,8 @@
             // --- Academic Service ---
             const serviceHtml = profile.academic_service.map(s =>
                 `<div class="cv-activity-item">
-                    <div class="cv-service-role">${s.role}</div>
-                    <div>${s.journal}</div>
+                    <div class="cv-service-role">${escapeHtml(s.role)}</div>
+                    <div>${escapeHtml(s.journal)}</div>
                 </div>`
             ).join('');
 
@@ -589,20 +589,20 @@
                 const description = isIntl ? translateAcademicActivity(a.description) : a.description;
                 return `
                     <div class="cv-activity-item">
-                        <div class="cv-activity-date">${a.date}</div>
-                        <div>${description}${badges}</div>
+                        <div class="cv-activity-date">${escapeHtml(a.date)}</div>
+                        <div>${escapeHtml(description)}${badges}</div>
                     </div>`;
             }).join('');
 
             // --- Assemble ---
             document.getElementById('cv-doc').innerHTML = `
                 <div class="cv-header">
-                    <div class="cv-name">${isIntl ? profile.name : `${profile.name} (${profile.name_ko})`}</div>
-                    <div class="cv-title-line">${profile.title} · ${profile.affiliation}</div>
+                    <div class="cv-name">${escapeHtml(isIntl ? profile.name : `${profile.name} (${profile.name_ko})`)}</div>
+                    <div class="cv-title-line">${escapeHtml(profile.title)} · ${escapeHtml(profile.affiliation)}</div>
                     <div class="cv-contact">
-                        <span>${profile.email}</span>
+                        <span>${escapeHtml(profile.email)}</span>
                         ${window.scholarData
-                            ? `<span>${window.scholarData.citations} citations · h-index ${window.scholarData.h_index} · i10-index ${window.scholarData.i10_index}</span>`
+                            ? `<span>${escapeHtml(window.scholarData.citations)} citations · h-index ${escapeHtml(window.scholarData.h_index)} · i10-index ${escapeHtml(window.scholarData.i10_index)}</span>`
                             : linksHtml}
                     </div>
                 </div>

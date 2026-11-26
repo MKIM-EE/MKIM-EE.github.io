@@ -1,4 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap');
+/* Pretendard Variable (subset: Latin + KS X 1001 Hangul, wght 400-800), SIL OFL 1.1, self-hosted */
+@font-face {
+  font-family: 'Pretendard Variable';
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+  src: url('assets/fonts/PretendardVariable-subset.woff2') format('woff2-variations'),
+       url('assets/fonts/PretendardVariable-subset.woff2') format('woff2');
+}
 
 :root {
   /* Light Mode Colors */
@@ -13,8 +21,8 @@
   --card-bg: #ffffff;
   --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
 
-  --font-heading: 'Outfit', sans-serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-heading: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  --font-body: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Malgun Gothic', 'Apple SD Gothic Neo', 'Segoe UI', Roboto, sans-serif;
 
   --nav-height: 70px;
   --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);

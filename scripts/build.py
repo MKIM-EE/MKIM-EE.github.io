@@ -117,7 +117,7 @@ def projects(items):
     return "\n".join(
         f'<div class="research-project fade-in" style="animation-delay: {delay(i)}s">'
         f'<div class="project-image-container"><img src="../assets/images/{esc(p["image"])}" '
-        f'alt="{esc(p["image_alt"])}" class="project-image"></div>'
+        f'alt="{esc(p["image_alt"])}" class="project-image" loading="lazy" decoding="async"></div>'
         f'<div class="project-details"><div class="project-title">{esc(p["title"])}</div>'
         f'<div class="project-description">{esc(p["description"])}</div></div></div>'
         for i, p in enumerate(items)
@@ -130,7 +130,7 @@ def scholar_stats(sc):
         f'<span class="scholar-label">{label}</span></div>'
         for k, label in (("citations", "Citations"), ("h_index", "h-index"), ("i10_index", "i10-index")))
     return (f'<a class="scholar-stats" href="{esc(sc["url"])}" target="_blank" rel="noopener noreferrer" '
-            f'title="Google Scholar, updated {esc(sc["updated"])}">{cells}</a>')
+            f'title="Google Scholar">{cells}</a>')
 
 
 # ---------- marker replacement ----------
