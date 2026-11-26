@@ -1,130 +1,50 @@
 <!DOCTYPE html>
-<html lang="ko">
-
+<html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Research | Kim, Minseung</title>
-    <meta name="description"
-        content="Explore Minseung Kim's research projects in Power Electronics, Machine Learning, and Grid-Forming Inverter Stability Analysis." />
-    <meta name="keywords"
-        content="Research, Power Electronics, Machine Learning, Grid-Forming Inverter, Hanyang University" />
-    <link rel="canonical" href="https://mkim-ee.github.io/research/" />
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://mkim-ee.github.io/research/" />
-    <meta property="og:title" content="Research | Kim, Minseung" />
-    <meta property="og:description" content="Academic research projects of Minseung Kim." />
-    <meta property="og:image" content="https://mkim-ee.github.io/assets/images/mkim.jpg" />
-
-    <link rel="stylesheet" href="../styles.css" />
-    <style>
-        .research-list {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-            margin-top: 2rem;
-        }
-
-        .research-project {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 1.5rem;
-            display: flex;
-            gap: 2rem;
-            align-items: flex-start;
-            transition: var(--transition);
-        }
-
-        .research-project:hover {
-            transform: translateX(5px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            border-color: var(--primary-color);
-        }
-
-        .project-image-container {
-            flex-shrink: 0;
-            width: 180px;
-        }
-
-        .project-image {
-            width: 100%;
-            height: 120px;
-            border-radius: 8px;
-            border: 1px solid var(--border-color);
-            object-fit: contain;
-            background: rgba(0, 0, 0, 0.02);
-        }
-
-        .project-details {
-            flex-grow: 1;
-        }
-
-        .project-title {
-            font-size: 1.25rem;
-            font-weight: 800;
-            color: var(--text-color);
-            margin-bottom: 0.8rem;
-            line-height: 1.4;
-            display: flex;
-            align-items: center;
-            gap: 0.8rem;
-        }
-
-        .project-description {
-            color: var(--text-color);
-            line-height: 1.6;
-            font-size: 1rem;
-            opacity: 0.85;
-        }
-
-        @media screen and (max-width: 600px) {
-            .research-project {
-                flex-direction: column;
-                gap: 1rem;
-            }
-
-            .project-image-container {
-                width: 100%;
-            }
-
-            .project-image {
-                height: 150px;
-            }
-        }
-    </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Research | Kim, Minseung</title>
+<meta name="description" content="Research projects of Minseung Kim in power electronics, machine learning, and grid-forming inverters." />
+<meta name="author" content="Minseung Kim" />
+<link rel="canonical" href="https://mkim-ee.github.io/research/" />
+<meta property="og:site_name" content="Minseung Kim" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://mkim-ee.github.io/research/" />
+<meta property="og:title" content="Research | Kim, Minseung" />
+<meta property="og:description" content="Research projects of Minseung Kim in power electronics, machine learning, and grid-forming inverters." />
+<meta property="og:image" content="https://mkim-ee.github.io/assets/images/mkim.jpg" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Research | Kim, Minseung" />
+<meta name="twitter:description" content="Research projects of Minseung Kim in power electronics, machine learning, and grid-forming inverters." />
+<meta name="twitter:image" content="https://mkim-ee.github.io/assets/images/mkim.jpg" />
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../styles.css" />
 </head>
-
 <body>
-    <script>document.body.setAttribute('data-theme', localStorage.getItem('theme') || 'light');</script>
-
-    <main class="content fade-in">
-        <h1>Research</h1>
-
-        <div id="project-list" class="research-list"><!--BUILD:projects-->
-<div class="research-project fade-in" style="animation-delay: 0.0s"><div class="project-image-container"><img src="../assets/images/sr.webp" alt="synchronous rectifier" class="project-image" loading="lazy" decoding="async"></div><div class="project-details"><div class="project-title">Impedance-transforming synchronous rectifier for EV</div><div class="project-description">Impedance-transforming synchronous rectifier enabling single-stage output power control for LCC-resonant EV wireless charging receivers.</div></div></div>
-<div class="research-project fade-in" style="animation-delay: 0.1s"><div class="project-image-container"><img src="../assets/images/mfc.webp" alt="Magnetic field focusing" class="project-image" loading="lazy" decoding="async"></div><div class="project-details"><div class="project-title">Machine Learning Based Magnetic Field Focusing</div><div class="project-description">Implementing magnetic field focusing in three-dimensional space using machine learning.</div></div></div>
-<div class="research-project fade-in" style="animation-delay: 0.2s"><div class="project-image-container"><img src="../assets/images/planar.webp" alt="Planar Transformer" class="project-image" loading="lazy" decoding="async"></div><div class="project-details"><div class="project-title">Optimal Planar Transformer Design Based on Reinforcement Learning</div><div class="project-description">Finding optimal planar transformer design using reinforcement learning.</div></div></div>
-<div class="research-project fade-in" style="animation-delay: 0.3s"><div class="project-image-container"><img src="../assets/images/gfm.webp" alt="Grid-Forming Inverter Islanding Detection" class="project-image" loading="lazy" decoding="async"></div><div class="project-details"><div class="project-title">Grid-Forming Inverter Islanding Detection Method</div><div class="project-description">Developing a grid-forming inverter islanding detection method by reactive power injection.</div></div></div>
-<div class="research-project fade-in" style="animation-delay: 0.4s"><div class="project-image-container"><img src="../assets/images/MVDC.webp" alt="MVDC/MVAC Converter Station" class="project-image" loading="lazy" decoding="async"></div><div class="project-details"><div class="project-title">MVDC/MVAC Converter Station</div><div class="project-description">MVDC/MVAC Converter station for railway system. Comparative analysis of AC/DC and DC/DC converter stations.</div></div></div>
-<div class="research-project fade-in" style="animation-delay: 0.5s"><div class="project-image-container"><img src="../assets/images/mmc.webp" alt="Non-Isolated Modular Multilevel Converter" class="project-image" loading="lazy" decoding="async"></div><div class="project-details"><div class="project-title">Non-Isolated Modular Multilevel Converter</div><div class="project-description">A non-isolated step-down (NISD) DC transformer based on discontinuous conduction mode (DCM).</div></div></div>
-<!--/BUILD:projects--></div>
-    </main>
-
-    <button class="back-to-top" id="back-to-top" aria-label="Back to top">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="12" y1="19" x2="12" y2="5"></line>
-            <polyline points="5 12 12 5 19 12"></polyline>
-        </svg>
-    </button>
-
-    <script src="../js/common.js"></script>
-    <script>
-        initPage('../');
-    </script>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">Minseung Kim</a>
+<div class="nav-right">
+<nav aria-label="Main"><ul class="nav" id="nav-list"><li><a href="../">About</a></li><li><a href="../research/" aria-current="page">Research</a></li><li><a href="../publications/">Publications</a></li><li><a href="../patents/">Patents</a></li><li><a href="../cv/">CV</a></li></ul></nav>
+<button class="menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<section class="page-head"><h1 class="title">Research</h1></section>
+<section>
+<table class="mx"><caption class="label">Method by application</caption><thead><tr><td></td><th scope="col">Magnetics</th><th scope="col">Circuit</th><th scope="col">Topology</th><th scope="col">Grid control</th></tr></thead><tbody><tr><th scope="row">Machine learning</th><td data-label="Magnetics"><a href="#p-machine-learning-based-magnetic-field-focusing">Machine Learning Based Magnetic Field Focusing</a><a href="#p-optimal-planar-transformer-design-based-on-reinforcement-learning">Optimal Planar Transformer Design Based on Reinforcement Learning</a></td><td data-label="Circuit"></td><td data-label="Topology"></td><td data-label="Grid control"></td></tr><tr><th scope="row">Numerical / analytical</th><td data-label="Magnetics"></td><td data-label="Circuit"><a href="#p-impedance-transforming-synchronous-rectifier-for-ev">Impedance-transforming synchronous rectifier for EV</a></td><td data-label="Topology"><a href="#p-mvdc-mvac-converter-station">MVDC/MVAC Converter Station</a><a href="#p-non-isolated-modular-multilevel-converter">Non-Isolated Modular Multilevel Converter</a></td><td data-label="Grid control"><a href="#p-grid-forming-inverter-islanding-detection-method">Grid-Forming Inverter Islanding Detection Method</a></td></tr></tbody></table>
+</section>
+<section class="projects">
+<article class="proj" id="p-impedance-transforming-synchronous-rectifier-for-ev"><h2>Impedance-transforming synchronous rectifier for EV</h2><p>Impedance-transforming synchronous rectifier enabling single-stage output power control for LCC-resonant EV wireless charging receivers.</p><p class="tags"><span class="chip a">Numerical / analytical</span><span class="chip">Circuit</span></p></article>
+<article class="proj" id="p-machine-learning-based-magnetic-field-focusing"><h2>Machine Learning Based Magnetic Field Focusing</h2><p>Implementing magnetic field focusing in three-dimensional space using machine learning.</p><p class="tags"><span class="chip a">Machine learning</span><span class="chip">Magnetics</span></p></article>
+<article class="proj" id="p-optimal-planar-transformer-design-based-on-reinforcement-learning"><h2>Optimal Planar Transformer Design Based on Reinforcement Learning</h2><p>Finding optimal planar transformer design using reinforcement learning.</p><p class="tags"><span class="chip a">Machine learning</span><span class="chip">Magnetics</span></p></article>
+<article class="proj" id="p-grid-forming-inverter-islanding-detection-method"><h2>Grid-Forming Inverter Islanding Detection Method</h2><p>Developing a grid-forming inverter islanding detection method by reactive power injection.</p><p class="tags"><span class="chip a">Numerical / analytical</span><span class="chip">Grid control</span></p></article>
+<article class="proj" id="p-mvdc-mvac-converter-station"><h2>MVDC/MVAC Converter Station</h2><p>MVDC/MVAC Converter station for railway system. Comparative analysis of AC/DC and DC/DC converter stations.</p><p class="tags"><span class="chip a">Numerical / analytical</span><span class="chip">Topology</span></p></article>
+<article class="proj" id="p-non-isolated-modular-multilevel-converter"><h2>Non-Isolated Modular Multilevel Converter</h2><p>A non-isolated step-down (NISD) DC transformer based on discontinuous conduction mode (DCM).</p><p class="tags"><span class="chip a">Numerical / analytical</span><span class="chip">Topology</span></p></article>
+</section>
+</main>
+<footer class="site-footer"><div class="wrap">&copy; Minseung Kim</div></footer>
+<script src="../js/common.js"></script>
+<script>initSite();</script>
 </body>
-
 </html>

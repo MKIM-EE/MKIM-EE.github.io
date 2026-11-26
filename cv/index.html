@@ -7,9 +7,11 @@
     <title>CV | Kim, Minseung</title>
     <meta name="description" content="Curriculum Vitae of Minseung Kim, Ph.D. Student at Hanyang University." />
     <link rel="canonical" href="https://mkim-ee.github.io/cv/" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../styles.css" />
     <style>
         /* CV-specific screen styles */
+        .cv-main { max-width: 1100px; margin: 0 auto; padding: 8px 28px 24px; }
         .cv-wrapper {
             width: 21cm;
             margin: 0 auto;
@@ -80,13 +82,6 @@
             border-radius: 2px;
         }
 
-        /* Override dark mode for the CV doc (always white paper) */
-        [data-theme="dark"] .cv-doc {
-            background: white;
-            color: #1a1a1a;
-            border: none;
-        }
-
         .cv-header {
             border-bottom: 2px solid var(--primary-color);
             padding-bottom: 1.5rem;
@@ -97,10 +92,7 @@
             font-size: 2rem;
             font-weight: 800;
             font-family: var(--font-heading);
-            background: linear-gradient(135deg, var(--primary-color), #6366f1);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: var(--primary-color);
             margin-bottom: 0.3rem;
         }
 
@@ -275,14 +267,11 @@
 
         /* Fixed colors for the CV doc (always rendered as white paper) */
         .cv-doc .cv-header {
-            border-bottom-color: #007acc;
+            border-bottom-color: #1f6f4a;
         }
 
         .cv-doc .cv-name {
-            background: linear-gradient(135deg, #007acc, #6366f1);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: #1f6f4a;
         }
 
         .cv-doc .cv-title-line,
@@ -297,22 +286,22 @@
         }
 
         .cv-doc .cv-section-title {
-            color: #007acc;
+            color: #1f6f4a;
             border-bottom-color: #eee;
         }
 
         .cv-doc .cv-pub-num,
         .cv-doc .cv-patent-num {
-            color: #007acc;
+            color: #1f6f4a;
         }
 
         .cv-doc .cv-pub-body strong,
         .cv-doc .cv-patent-body strong {
-            color: #007acc;
+            color: #1f6f4a;
         }
 
         .cv-doc .cv-contact a {
-            color: #007acc;
+            color: #1f6f4a;
             text-decoration: none;
         }
 
@@ -326,7 +315,7 @@
         }
 
         .cv-doc a:hover {
-            color: #007acc;
+            color: #1f6f4a;
             text-decoration: underline;
         }
 
@@ -337,8 +326,9 @@
         }
 
         @media print {
-            .top-nav,
-            .back-to-top,
+            .site-header,
+            .site-footer,
+            .skip,
             .cv-save-btn,
             .cv-mode-toggle {
                 display: none !important;
@@ -370,8 +360,8 @@
             /* Solid color for name (gradient not supported in print) */
             .cv-doc .cv-name {
                 background: none !important;
-                -webkit-text-fill-color: #007acc !important;
-                color: #007acc !important;
+                -webkit-text-fill-color: #1f6f4a !important;
+                color: #1f6f4a !important;
             }
 
             /* Add top padding after page break so content isn't flush to edge */
@@ -397,9 +387,18 @@
 </head>
 
 <body>
-    <script>document.body.setAttribute('data-theme', localStorage.getItem('theme') || 'light');</script>
+    <!--BUILD:header-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../">Minseung Kim</a>
+<div class="nav-right">
+<nav aria-label="Main"><ul class="nav" id="nav-list"><li><a href="../">About</a></li><li><a href="../research/">Research</a></li><li><a href="../publications/">Publications</a></li><li><a href="../patents/">Patents</a></li><li><a href="../cv/" aria-current="page">CV</a></li></ul></nav>
+<button class="menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+</div></header>
+<!--/BUILD:header-->
 
-    <main class="content fade-in">
+    <main id="main" class="cv-main">
         <div class="cv-wrapper">
             <div class="cv-save-btn">
                 <div class="cv-mode-toggle" id="cv-mode-toggle">
@@ -412,21 +411,18 @@
             <div class="cv-doc" id="cv-doc">
                 <!-- Rendered by JS -->
                 <p style="color: var(--text-muted); font-size: 0.9rem;">Loading CV...</p>
+                <noscript><p>This page needs JavaScript to build the CV from the site data. The same information is available on the <a href="../">About</a> and <a href="../publications/">Publications</a> pages.</p></noscript>
             </div>
         </div>
     </main>
 
-    <button class="back-to-top" id="back-to-top" aria-label="Back to top">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="12" y1="19" x2="12" y2="5"></line>
-            <polyline points="5 12 12 5 19 12"></polyline>
-        </svg>
-    </button>
+    <!--BUILD:footer-->
+<footer class="site-footer"><div class="wrap">&copy; Minseung Kim</div></footer>
+<!--/BUILD:footer-->
 
     <script src="../js/common.js"></script>
     <script>
-        initPage('../');
+        initSite();
 
         // --- Korean -> official English translations for domestic academic activities ---
         const ACADEMIC_ACTIVITY_TRANSLATIONS = [

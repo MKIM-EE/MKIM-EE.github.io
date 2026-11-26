@@ -2,7 +2,8 @@ name: Update Scholar metrics
 
 on:
   schedule:
-    - cron: "17 21 * * *"   # daily, 06:17 KST
+    - cron: "17 21 * * *"   # 06:17 KST
+    - cron: "17 9 * * *"    # 18:17 KST (second try; Scholar often blocks runner IPs)
   workflow_dispatch:         # manual "Run workflow" button
 
 permissions:
@@ -25,7 +26,7 @@ jobs:
         run: python scripts/build.py
       - name: Commit if changed
         run: |
-          FILES="data/scholar.json index.html research/index.html journals/index.html conferences/index.html patents/index.html"
+          FILES="data/scholar.json index.html research/index.html publications/index.html journals/index.html conferences/index.html patents/index.html cv/index.html 404.html sitemap.xml"
           if ! git diff --quiet -- $FILES; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

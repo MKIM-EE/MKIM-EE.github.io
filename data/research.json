@@ -1,40 +1,62 @@
 {
+  "methods": [
+    "Machine learning",
+    "Numerical / analytical"
+  ],
+  "applications": [
+    "Magnetics",
+    "Circuit",
+    "Topology",
+    "Grid control"
+  ],
   "projects": [
     {
       "title": "Impedance-transforming synchronous rectifier for EV",
       "description": "Impedance-transforming synchronous rectifier enabling single-stage output power control for LCC-resonant EV wireless charging receivers.",
       "image": "sr.webp",
-      "image_alt": "synchronous rectifier"
+      "image_alt": "synchronous rectifier",
+      "method": "Numerical / analytical",
+      "application": "Circuit"
     },
     {
       "title": "Machine Learning Based Magnetic Field Focusing",
       "description": "Implementing magnetic field focusing in three-dimensional space using machine learning.",
       "image": "mfc.webp",
-      "image_alt": "Magnetic field focusing"
+      "image_alt": "Magnetic field focusing",
+      "method": "Machine learning",
+      "application": "Magnetics"
     },
     {
       "title": "Optimal Planar Transformer Design Based on Reinforcement Learning",
       "description": "Finding optimal planar transformer design using reinforcement learning.",
       "image": "planar.webp",
-      "image_alt": "Planar Transformer"
+      "image_alt": "Planar Transformer",
+      "method": "Machine learning",
+      "application": "Magnetics"
     },
     {
       "title": "Grid-Forming Inverter Islanding Detection Method",
       "description": "Developing a grid-forming inverter islanding detection method by reactive power injection.",
       "image": "gfm.webp",
-      "image_alt": "Grid-Forming Inverter Islanding Detection"
+      "image_alt": "Grid-Forming Inverter Islanding Detection",
+      "method": "Numerical / analytical",
+      "application": "Grid control"
     },
     {
       "title": "MVDC/MVAC Converter Station",
       "description": "MVDC/MVAC Converter station for railway system. Comparative analysis of AC/DC and DC/DC converter stations.",
       "image": "MVDC.webp",
-      "image_alt": "MVDC/MVAC Converter Station"
+      "image_alt": "MVDC/MVAC Converter Station",
+      "method": "Numerical / analytical",
+      "application": "Topology"
     },
     {
       "title": "Non-Isolated Modular Multilevel Converter",
       "description": "A non-isolated step-down (NISD) DC transformer based on discontinuous conduction mode (DCM).",
       "image": "mmc.webp",
-      "image_alt": "Non-Isolated Modular Multilevel Converter"
+      "image_alt": "Non-Isolated Modular Multilevel Converter",
+      "method": "Numerical / analytical",
+      "application": "Topology"
     }
   ]
 }
