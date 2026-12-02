@@ -245,8 +245,18 @@ def slug(s):
 
 
 def _banner():
-    """Decorative animation (drawn by js/research-banner.js): flux loops in a core feeding a neural network."""
-    return ('<div class="banner" aria-hidden="true"><canvas id="banner-canvas" width="1000" height="260"></canvas></div>')
+    """Decorative 3D scene (js/research-banner.js + assets/vendor/three.min.js); full viewport width."""
+    return (
+        '<div class="banner-full"><div class="stage" id="banner3d">'
+        '<canvas aria-hidden="true"></canvas>'
+        '<span class="b-label" aria-hidden="true">DAB converter</span>'
+        '<span class="b-label" aria-hidden="true">EE-core transformer</span>'
+        '<span class="b-label" aria-hidden="true">Neural-network surrogate</span>'
+        '<button type="button" class="b-toggle" aria-pressed="false">Pause</button>'
+        '</div></div>\n'
+        '<p class="banner-cap">Winding current in a dual-active-bridge converter drives flux around an EE-core '
+        'transformer. Simulation data from the core trains a neural-network surrogate, which feeds optimized '
+        'design parameters back to the converter. Illustration, not to scale.</p>')
 
 
 def build_research(res, prof):
@@ -274,6 +284,7 @@ def build_research(res, prof):
         "Research | Kim, Minseung",
         "Research of Minseung Kim: machine learning-based optimal design of high-frequency transformers and magnetic components.",
         "research/", "research", body,
+        '<script defer src="../assets/vendor/three.min.js"></script>\n'
         '<script defer src="../js/research-banner.js"></script>\n'))
 
 
