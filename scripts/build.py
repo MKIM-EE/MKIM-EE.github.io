@@ -138,13 +138,13 @@ def pub_group(label, items):
     return f'<h3>{label}</h3>\n<div class="list">\n{rows}\n</div>'
 
 
-def patent_group(label, items):
+def patent_list(items):
     rows = "\n".join(
         item(it["title"], None, highlight(it["authors"], it.get("highlight")),
              f'Patent No. {esc(it["number"])}, {esc(it["date"])}')
         for it in items
     )
-    return f'<h3>{label}</h3>\n<div class="list">\n{rows}\n</div>'
+    return f'<div class="list">\n{rows}\n</div>'
 
 
 def badges(bs):
@@ -245,21 +245,8 @@ def slug(s):
 
 
 def _banner():
-    """Decorative figure: flux loops around a transformer core, linked to a small neural network."""
-    layers = [(720, [60, 110, 160]), (805, [45, 92, 138, 185]), (890, [80, 140])]
-    edges = "".join(
-        f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}"/>'
-        for (x1, ys1), (x2, ys2) in zip(layers, layers[1:]) for y1 in ys1 for y2 in ys2)
-    nodes = "".join(f'<circle cx="{x}" cy="{y}" r="7"/>' for x, ys in layers for y in ys)
-    return f"""<div class="banner" aria-hidden="true"><svg viewBox="50 20 880 190" focusable="false">
-<g class="core"><rect x="80" y="45" width="220" height="140" rx="6"/><rect x="140" y="85" width="100" height="60" rx="3"/></g>
-<g class="coil"><path d="M96 90h28M96 105h28M96 120h28M96 135h28"/></g>
-<g class="fluxes"><rect class="flux" pathLength="1" x="110" y="65" width="160" height="100" rx="22"/>
-<rect class="flux f2" pathLength="1" x="100" y="55" width="180" height="120" rx="28"/></g>
-<path class="link" d="M300 115H720"/>
-<g class="edges">{edges}</g>
-<g class="nodes">{nodes}</g>
-</svg></div>"""
+    """Decorative animation (drawn by js/research-banner.js): flux loops in a core feeding a neural network."""
+    return ('<div class="banner" aria-hidden="true"><canvas id="banner-canvas" width="1000" height="260"></canvas></div>')
 
 
 def build_research(res, prof):
@@ -286,7 +273,8 @@ def build_research(res, prof):
     write("research/index.html", page(
         "Research | Kim, Minseung",
         "Research of Minseung Kim: machine learning-based optimal design of high-frequency transformers and magnetic components.",
-        "research/", "research", body))
+        "research/", "research", body,
+        '<script defer src="../js/research-banner.js"></script>\n'))
 
 
 def build_publications(jr, conf):
@@ -313,12 +301,19 @@ def build_publications(jr, conf):
 
 
 def build_patents(pat):
-    n = len(pat["registration"]) + len(pat["application"])
-    body = f"""<section class="page-head"><h1 class="title">Patents <span class="count">{n}</span></h1></section>
+    nr, na = len(pat["registration"]), len(pat["application"])
+    body = f"""<section class="page-head"><h1 class="title">Patents</h1>
+<nav class="subnav" aria-label="Sections"><a href="#registered">Registered</a><a href="#applied">Applied</a></nav>
+</section>
 
-<section class="pub-section">
-{patent_group("Registered", pat["registration"])}
-{patent_group("Applied", pat["application"])}
+<section class="pub-section" id="registered">
+<h2>Registered <span class="count">{nr}</span></h2>
+{patent_list(pat["registration"])}
+</section>
+
+<section class="pub-section" id="applied">
+<h2>Applied <span class="count">{na}</span></h2>
+{patent_list(pat["application"])}
 </section>"""
     write("patents/index.html", page(
         "Patents | Kim, Minseung",

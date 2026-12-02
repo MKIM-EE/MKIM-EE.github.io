@@ -146,14 +146,7 @@ details.fold summary:hover { color: var(--accent); }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin-top: 18px; }
 .tags li { font-size: 14px; padding: 2px 13px; border: 1px solid var(--line); border-radius: 99px; }
 .banner { margin: 8px 0 12px; background: var(--soft); border: 1px solid var(--line); border-radius: 4px; }
-.banner svg { display: block; width: 100%; height: auto; max-height: 230px; }
-.banner .core rect { fill: none; stroke: var(--muted); stroke-width: 1.5; }
-.banner .coil path { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; }
-.banner .flux { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 1; }
-.banner .flux.f2 { stroke-opacity: .45; }
-.banner .link { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 4 7; }
-.banner .edges line { stroke: var(--line); stroke-width: 1; }
-.banner .nodes circle { fill: var(--bg); stroke: var(--accent); stroke-width: 1.5; }
+canvas#banner-canvas { display: block; width: 100%; height: auto; aspect-ratio: 1000 / 260; }
 
 /* ---------- research list ---------- */
 .proj { padding: 22px 0; border-top: 1px solid var(--line); }
@@ -190,14 +183,6 @@ details.fold summary:hover { color: var(--accent); }
   main > :nth-child(n+5) { animation-delay: .24s; }
   html { scroll-behavior: smooth; }
 
-  /* research banner: flux loops draw once, nodes fade in, the link drifts slowly */
-  @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-  @keyframes drift { to { stroke-dashoffset: -22; } }
-  .banner .flux { animation: draw 1.4s ease-out .2s both; }
-  .banner .flux.f2 { animation-delay: .5s; }
-  .banner .edges, .banner .nodes { animation: fade .8s ease-out 1s both; }
-  .banner .link { animation: drift 4s linear infinite; }
 }
 @media print {
   .site-header, .site-footer, .skip { display: none !important; }

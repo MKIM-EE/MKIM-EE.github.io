@@ -19,6 +19,7 @@
 <meta name="twitter:image" content="https://mkim-ee.github.io/assets/images/mkim.jpg" />
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="../styles.css" />
+<script defer src="../js/research-banner.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -32,15 +33,7 @@
 <main id="main" class="wrap">
 <section class="page-head"><h1 class="title">Research</h1>
 <ul class="tags" aria-label="Research interests"><li>Power electronics</li><li>High-frequency transformers</li><li>Finite element method</li><li>Machine learning-based optimal design</li></ul></section>
-<div class="banner" aria-hidden="true"><svg viewBox="50 20 880 190" focusable="false">
-<g class="core"><rect x="80" y="45" width="220" height="140" rx="6"/><rect x="140" y="85" width="100" height="60" rx="3"/></g>
-<g class="coil"><path d="M96 90h28M96 105h28M96 120h28M96 135h28"/></g>
-<g class="fluxes"><rect class="flux" pathLength="1" x="110" y="65" width="160" height="100" rx="22"/>
-<rect class="flux f2" pathLength="1" x="100" y="55" width="180" height="120" rx="28"/></g>
-<path class="link" d="M300 115H720"/>
-<g class="edges"><line x1="720" y1="60" x2="805" y2="45"/><line x1="720" y1="60" x2="805" y2="92"/><line x1="720" y1="60" x2="805" y2="138"/><line x1="720" y1="60" x2="805" y2="185"/><line x1="720" y1="110" x2="805" y2="45"/><line x1="720" y1="110" x2="805" y2="92"/><line x1="720" y1="110" x2="805" y2="138"/><line x1="720" y1="110" x2="805" y2="185"/><line x1="720" y1="160" x2="805" y2="45"/><line x1="720" y1="160" x2="805" y2="92"/><line x1="720" y1="160" x2="805" y2="138"/><line x1="720" y1="160" x2="805" y2="185"/><line x1="805" y1="45" x2="890" y2="80"/><line x1="805" y1="45" x2="890" y2="140"/><line x1="805" y1="92" x2="890" y2="80"/><line x1="805" y1="92" x2="890" y2="140"/><line x1="805" y1="138" x2="890" y2="80"/><line x1="805" y1="138" x2="890" y2="140"/><line x1="805" y1="185" x2="890" y2="80"/><line x1="805" y1="185" x2="890" y2="140"/></g>
-<g class="nodes"><circle cx="720" cy="60" r="7"/><circle cx="720" cy="110" r="7"/><circle cx="720" cy="160" r="7"/><circle cx="805" cy="45" r="7"/><circle cx="805" cy="92" r="7"/><circle cx="805" cy="138" r="7"/><circle cx="805" cy="185" r="7"/><circle cx="890" cy="80" r="7"/><circle cx="890" cy="140" r="7"/></g>
-</svg></div>
+<div class="banner" aria-hidden="true"><canvas id="banner-canvas" width="1000" height="260"></canvas></div>
 <section class="row"><h2 class="label">Current</h2><div class="projects">
 <article class="proj"><h3>Neural-Network-Assisted Optimization of High-Frequency Transformers</h3><p>Multi-objective design of high-frequency transformers using neural-network surrogate models of finite element simulations.</p></article>
 <article class="proj"><h3>Optimal Planar Transformer Design Based on Reinforcement Learning</h3><p>Finding optimal planar transformer design using reinforcement learning.</p></article>
