@@ -165,7 +165,6 @@ def group_by_role(services):
 def build_home(prof, sc):
     name_ko = f' <br><span class="ko">{esc(prof["name_ko"])}</span>' if prof.get("name_ko") else ""
     lede = f'{esc(prof["title"])}<br>{esc(prof["affiliation"])}'
-    interests = esc("; ".join(prof["research_interests"]))
     tagline = (f'<p class="lede" style="margin-top:10px">{esc(prof["tagline"])}</p>'
                if prof.get("tagline") else "")
     links = "".join(
@@ -198,10 +197,6 @@ def build_home(prof, sc):
 <p class="contact"><a class="u" href="mailto:{esc(prof["email"])}">{esc(prof["email"])}</a>{links}</p>
 </div>
 <img class="photo" src="{esc(prof["photo"])}" alt="{esc(prof["name"])}" width="120" height="150"></section>
-
-<section class="row"><h2 class="label">Research<br>interests</h2><div>
-<div class="item"><div class="t" style="font-weight:500">{interests}</div></div>
-</div></section>
 
 <section class="row"><h2 class="label">Education</h2><div>
 {edu}
@@ -249,7 +244,25 @@ def slug(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 
-def build_research(res):
+def _banner():
+    """Decorative figure: flux loops around a transformer core, linked to a small neural network."""
+    layers = [(720, [60, 110, 160]), (805, [45, 92, 138, 185]), (890, [80, 140])]
+    edges = "".join(
+        f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}"/>'
+        for (x1, ys1), (x2, ys2) in zip(layers, layers[1:]) for y1 in ys1 for y2 in ys2)
+    nodes = "".join(f'<circle cx="{x}" cy="{y}" r="7"/>' for x, ys in layers for y in ys)
+    return f"""<div class="banner" aria-hidden="true"><svg viewBox="50 20 880 190" focusable="false">
+<g class="core"><rect x="80" y="45" width="220" height="140" rx="6"/><rect x="140" y="85" width="100" height="60" rx="3"/></g>
+<g class="coil"><path d="M96 90h28M96 105h28M96 120h28M96 135h28"/></g>
+<g class="fluxes"><rect class="flux" pathLength="1" x="110" y="65" width="160" height="100" rx="22"/>
+<rect class="flux f2" pathLength="1" x="100" y="55" width="180" height="120" rx="28"/></g>
+<path class="link" d="M300 115H720"/>
+<g class="edges">{edges}</g>
+<g class="nodes">{nodes}</g>
+</svg></div>"""
+
+
+def build_research(res, prof):
     for e in res["earlier"]:  # fail loudly on a typo in role
         if e["role"] not in ("core", "supporting"):
             sys.exit(f'research.json: unknown role in "{e["title"]}"')
@@ -260,7 +273,10 @@ def build_research(res):
         f'<div class="item"><div class="t" style="font-weight:500">{esc(e["title"])}'
         f'<span class="badge{" award" if e["role"] == "core" else ""}">{"Core" if e["role"] == "core" else "Supporting"}</span></div></div>'
         for e in res["earlier"])
-    body = f"""<section class="page-head"><h1 class="title">Research</h1></section>
+    tags = "".join(f"<li>{esc(k)}</li>" for k in prof["research_interests"])
+    body = f"""<section class="page-head"><h1 class="title">Research</h1>
+<ul class="tags" aria-label="Research interests">{tags}</ul></section>
+{_banner()}
 <section class="row"><h2 class="label">Current</h2><div class="projects">
 {cards}
 </div></section>
@@ -482,7 +498,7 @@ def main():
                                 ("profile.json", "journals.json", "conferences.json", "patents.json", "research.json"))
     sc = load("scholar.json")
     build_home(prof, sc)
-    build_research(res)
+    build_research(res, prof)
     build_publications(jr, conf)
     build_patents(pat)
     build_redirects()
