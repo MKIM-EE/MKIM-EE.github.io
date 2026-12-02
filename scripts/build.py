@@ -250,38 +250,26 @@ def slug(s):
 
 
 def build_research(res):
-    methods, apps, projects = res["methods"], res["applications"], res["projects"]
-    for p in projects:  # fail loudly on a typo instead of silently dropping a project from the table
-        if p["method"] not in methods or p["application"] not in apps:
-            sys.exit(f'research.json: unknown method/application in "{p["title"]}"')
-
-    head_cells = "".join(f'<th scope="col">{esc(a)}</th>' for a in apps)
-    rows = []
-    for m in methods:
-        cells = []
-        for a in apps:
-            links = "".join(
-                f'<a href="#p-{slug(p["title"])}">{esc(p["title"])}</a>'
-                for p in projects if p["method"] == m and p["application"] == a)
-            cells.append(f'<td data-label="{esc(a)}">{links}</td>')
-        rows.append(f'<tr><th scope="row">{esc(m)}</th>{"".join(cells)}</tr>')
-    matrix = (f'<table class="mx"><caption class="label">Method by application</caption>'
-              f'<thead><tr><td></td>{head_cells}</tr></thead><tbody>{"".join(rows)}</tbody></table>')
-
-    items = "\n".join(
-        f'<article class="proj" id="p-{slug(p["title"])}"><h2>{esc(p["title"])}</h2><p>{esc(p["description"])}</p>'
-        f'<p class="tags"><span class="chip a">{esc(p["method"])}</span><span class="chip">{esc(p["application"])}</span></p></article>'
-        for p in projects)
+    for e in res["earlier"]:  # fail loudly on a typo in role
+        if e["role"] not in ("core", "supporting"):
+            sys.exit(f'research.json: unknown role in "{e["title"]}"')
+    cards = "\n".join(
+        f'<article class="proj"><h3>{esc(p["title"])}</h3><p>{esc(p["description"])}</p></article>'
+        for p in res["current"])
+    older = "\n".join(
+        f'<div class="item"><div class="t" style="font-weight:500">{esc(e["title"])}'
+        f'<span class="badge{" award" if e["role"] == "core" else ""}">{"Core" if e["role"] == "core" else "Supporting"}</span></div></div>'
+        for e in res["earlier"])
     body = f"""<section class="page-head"><h1 class="title">Research</h1></section>
-<section>
-{matrix}
-</section>
-<section class="projects">
-{items}
-</section>"""
+<section class="row"><h2 class="label">Current</h2><div class="projects">
+{cards}
+</div></section>
+<section class="row"><h2 class="label">Earlier<br>work</h2><div>
+{older}
+</div></section>"""
     write("research/index.html", page(
         "Research | Kim, Minseung",
-        "Research projects of Minseung Kim in power electronics, machine learning, and grid-forming inverters.",
+        "Research of Minseung Kim: machine learning-based optimal design of high-frequency transformers and magnetic components.",
         "research/", "research", body))
 
 

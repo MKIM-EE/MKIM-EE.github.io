@@ -142,27 +142,10 @@ details.fold summary:hover { color: var(--accent); }
 }
 .pub-section .count { color: var(--muted); font-weight: 500; font-size: 15px; }
 
-/* ---------- chips ---------- */
-.chip { display: inline-block; font-size: 12.5px; font-weight: 500; padding: 1px 10px; border: 1px solid var(--line);
-  border-radius: 99px; color: var(--muted); margin: 0 6px 0 0; }
-.chip.a { color: var(--accent); border-color: var(--accent); }
-h1 .count { color: var(--muted); font-weight: 500; font-size: .5em; letter-spacing: 0; vertical-align: .35em; }
-
-/* ---------- method x application table ---------- */
-table.mx { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 8px 0 12px; border: 1px solid var(--line); }
-table.mx caption { text-align: left; padding: 0 0 10px; }
-table.mx th, table.mx td { text-align: left; vertical-align: top; padding: 12px 14px; border: 1px solid var(--line); line-height: 1.5; }
-table.mx thead th, table.mx tbody th {
-  font-size: 12.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: var(--soft);
-}
-table.mx tbody th { width: 170px; }
-table.mx td a { display: block; margin-bottom: 6px; }
-table.mx td a:hover { color: var(--accent); }
-.proj .tags { margin-top: 10px; }
-
 /* ---------- research list ---------- */
 .proj { padding: 22px 0; border-top: 1px solid var(--line); }
-.proj h2 { font-size: 19px; line-height: 1.4; font-weight: 650; letter-spacing: -0.015em; margin-bottom: 4px; }
+.proj h3 { font-size: 19px; line-height: 1.4; font-weight: 650; letter-spacing: -0.015em; margin-bottom: 4px; }
+.projects .proj:first-child { border-top: none; padding-top: 0; }
 .proj p { color: var(--muted); font-size: 15.5px; }
 
 /* ---------- footer ---------- */
@@ -182,13 +165,6 @@ table.mx td a:hover { color: var(--accent); }
   }
   .nav.open { display: flex; }
   .site-header { position: relative; }
-  table.mx, table.mx tbody, table.mx tr, table.mx th, table.mx td { display: block; width: 100%; }
-  table.mx thead { display: none; }
-  table.mx tbody th { width: 100%; }
-  table.mx td:empty { display: none; }
-  table.mx td::before { content: attr(data-label); display: block; font-size: 12px; font-weight: 600;
-    letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
-  table.mx th, table.mx td { border-width: 0 0 1px 0; }
 }
 
 /* gentle entrance: opacity and 10px rise, once per page load */

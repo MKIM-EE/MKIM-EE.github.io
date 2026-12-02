@@ -1,50 +1,24 @@
 {
-  "methods": [
-    "Machine learning",
-    "Numerical / analytical"
-  ],
-  "applications": [
-    "Magnetics",
-    "Circuit",
-    "Topology",
-    "Grid control"
-  ],
-  "projects": [
+  "current": [
     {
-      "title": "Impedance-transforming synchronous rectifier for EV",
-      "description": "Impedance-transforming synchronous rectifier enabling single-stage output power control for LCC-resonant EV wireless charging receivers.",
-      "method": "Numerical / analytical",
-      "application": "Circuit"
-    },
-    {
-      "title": "Machine Learning Based Magnetic Field Focusing",
-      "description": "Implementing magnetic field focusing in three-dimensional space using machine learning.",
-      "method": "Machine learning",
-      "application": "Magnetics"
+      "title": "Neural-Network-Assisted Optimization of High-Frequency Transformers",
+      "description": "Multi-objective design of high-frequency transformers using neural-network surrogate models of finite element simulations."
     },
     {
       "title": "Optimal Planar Transformer Design Based on Reinforcement Learning",
-      "description": "Finding optimal planar transformer design using reinforcement learning.",
-      "method": "Machine learning",
-      "application": "Magnetics"
+      "description": "Finding optimal planar transformer design using reinforcement learning."
     },
     {
-      "title": "Grid-Forming Inverter Islanding Detection Method",
-      "description": "Developing a grid-forming inverter islanding detection method by reactive power injection.",
-      "method": "Numerical / analytical",
-      "application": "Grid control"
-    },
-    {
-      "title": "MVDC/MVAC Converter Station",
-      "description": "MVDC/MVAC Converter station for railway system. Comparative analysis of AC/DC and DC/DC converter stations.",
-      "method": "Numerical / analytical",
-      "application": "Topology"
-    },
-    {
-      "title": "Non-Isolated Modular Multilevel Converter",
-      "description": "A non-isolated step-down (NISD) DC transformer based on discontinuous conduction mode (DCM).",
-      "method": "Numerical / analytical",
-      "application": "Topology"
+      "title": "Machine Learning Based Magnetic Field Focusing",
+      "description": "Implementing magnetic field focusing in three-dimensional space using machine learning."
     }
+  ],
+  "earlier": [
+    {"title": "Grid-forming inverter control and islanding detection", "role": "core"},
+    {"title": "Non-isolated step-down DC transformer based on DCM (MMC-derived topology)", "role": "core"},
+    {"title": "MMC-based DC railway feeding system and MVDC/MVAC converter station", "role": "supporting"},
+    {"title": "Impedance-transforming synchronous rectifier for EV wireless charging", "role": "supporting"},
+    {"title": "Electrosurgical generator filter and electrode design", "role": "supporting"},
+    {"title": "5.8 GHz RF power amplifier driving architectures for wireless power transfer", "role": "supporting"}
   ]
 }
