@@ -142,23 +142,9 @@ details.fold summary:hover { color: var(--accent); }
 }
 .pub-section .count { color: var(--muted); font-weight: 500; font-size: 15px; }
 
-/* ---------- research: keywords and figure banner ---------- */
+/* ---------- research: keywords ---------- */
 .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin-top: 18px; }
 .tags li { font-size: 14px; padding: 2px 13px; border: 1px solid var(--line); border-radius: 99px; }
-/* full-width 3D banner on the Research page */
-body { overflow-x: hidden; overflow-x: clip; }
-.banner-full { width: 100vw; margin: 8px 0 0 calc(50% - 50vw); }
-.stage { position: relative; height: clamp(330px, 36vw, 540px); background: #0b130f; overflow: hidden; }
-.stage canvas { display: block; width: 100%; height: 100%; }
-.stage.no-gl { background: radial-gradient(ellipse at 50% 60%, #12301f 0%, #0b130f 70%); }
-.stage.no-gl canvas, .stage.no-gl .b-label, .stage.no-gl .b-toggle { display: none; }
-.b-label { position: absolute; left: 0; top: 0; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
-  color: rgba(214, 245, 230, .72); white-space: nowrap; pointer-events: none; will-change: transform; }
-.b-toggle { position: absolute; right: 16px; bottom: 14px; font: 500 12px var(--font); color: rgba(214, 245, 230, .85);
-  background: rgba(11, 19, 15, .6); border: 1px solid rgba(214, 245, 230, .3); border-radius: 99px; padding: 3px 12px; cursor: pointer; }
-.b-toggle:hover { border-color: #35d68f; color: #fff; }
-.banner-cap { font-size: 13.5px; color: var(--muted); max-width: 46em; margin: 12px 0 20px; }
-@media (max-width: 640px) { .stage { height: 380px; } .b-label { display: none; } }
 
 /* ---------- research list ---------- */
 .proj { padding: 22px 0; border-top: 1px solid var(--line); }

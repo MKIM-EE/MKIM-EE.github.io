@@ -244,21 +244,6 @@ def slug(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 
-def _banner():
-    """Decorative 3D scene (js/research-banner.js + assets/vendor/three.min.js); full viewport width."""
-    return (
-        '<div class="banner-full"><div class="stage" id="banner3d">'
-        '<canvas aria-hidden="true"></canvas>'
-        '<span class="b-label" aria-hidden="true">DAB converter</span>'
-        '<span class="b-label" aria-hidden="true">EE-core transformer</span>'
-        '<span class="b-label" aria-hidden="true">Neural-network surrogate</span>'
-        '<button type="button" class="b-toggle" aria-pressed="false">Pause</button>'
-        '</div></div>\n'
-        '<p class="banner-cap">Winding current in a dual-active-bridge converter drives flux around an EE-core '
-        'transformer. Simulation data from the core trains a neural-network surrogate, which feeds optimized '
-        'design parameters back to the converter. Illustration, not to scale.</p>')
-
-
 def build_research(res, prof):
     for e in res["earlier"]:  # fail loudly on a typo in role
         if e["role"] not in ("core", "supporting"):
@@ -273,7 +258,6 @@ def build_research(res, prof):
     tags = "".join(f"<li>{esc(k)}</li>" for k in prof["research_interests"])
     body = f"""<section class="page-head"><h1 class="title">Research</h1>
 <ul class="tags" aria-label="Research interests">{tags}</ul></section>
-{_banner()}
 <section class="row"><h2 class="label">Current</h2><div class="projects">
 {cards}
 </div></section>
@@ -283,9 +267,7 @@ def build_research(res, prof):
     write("research/index.html", page(
         "Research | Kim, Minseung",
         "Research of Minseung Kim: machine learning-based optimal design of high-frequency transformers and magnetic components.",
-        "research/", "research", body,
-        '<script defer src="../assets/vendor/three.min.js"></script>\n'
-        '<script defer src="../js/research-banner.js"></script>\n'))
+        "research/", "research", body))
 
 
 def build_publications(jr, conf):
