@@ -1,0 +1,71 @@
+# MKIM-EE.github.io
+
+개인 홈페이지의 소스 저장소. GitHub Pages로 배포되며 주소는 https://mkim-ee.github.io/ 이다.
+연구 소개, 논문 목록, 특허, CV를 정적 HTML로 제공한다.
+
+![GitHub Pages](https://img.shields.io/badge/GitHub-Pages-222222?style=flat-square)
+![Python](https://img.shields.io/badge/build-Python%203.12%20(stdlib%20only)-3776AB?style=flat-square)
+
+## Overview
+
+| 항목 | 내용 |
+|---|---|
+| 방식 | `data/*.json`에 내용을 두고, 빌드 스크립트가 HTML을 미리 생성한다. 별도 프레임워크나 패키지 설치가 없다. |
+| 페이지 | About, Research, Publications, Patents, CV |
+| 글꼴 | Pretendard (subset, OFL 라이선스 파일 포함) |
+| 자동 갱신 | GitHub Actions가 하루 두 번 Google Scholar 지표를 가져와 변경이 있으면 commit한다. |
+
+## How It Works
+
+```mermaid
+flowchart LR
+    A["data/*.json<br/>내용 수정"] --> B["scripts/build.py<br/>HTML 생성"]
+    B --> C["index.html 등<br/>미리 렌더링된 페이지"]
+    D["scripts/fetch_scholar.py<br/>Scholar 지표"] --> E["data/scholar.json"]
+    E --> B
+    C --> F["GitHub Pages 배포"]
+```
+
+## Editing the Site
+
+내용을 바꿀 때는 HTML을 직접 고치지 않고 `data/` 아래 JSON을 고친 뒤 빌드한다.
+
+```bash
+python scripts/build.py
+```
+
+저장소 루트에서 실행하면 `index.html`, `research/`, `publications/`, `patents/`, `404.html`, `sitemap.xml`이 다시 만들어진다.
+`journals/`와 `conferences/`는 `publications/`로 보내는 리다이렉트 페이지다. `cv/index.html`은 본문 일부만 생성하고, 나머지 스타일과 스크립트는 직접 작성한 것이다.
+빌드 후 생성된 HTML을 함께 commit한다.
+
+| 파일 | 내용 |
+|---|---|
+| `data/profile.json` | 프로필(이름, 소속, 연구 관심사, 링크) |
+| `data/research.json` | 연구 내용(현재, 이전) |
+| `data/journals.json`, `data/conferences.json` | 논문 목록(저널 SCI/KCI, 학회 국제/국내) |
+| `data/patents.json` | 특허 목록(등록, 출원) |
+| `data/scholar.json` | Google Scholar 지표(자동 갱신) |
+
+## Automatic Scholar Update
+
+`.github/workflows/scholar.yml`이 매일 06:17과 18:17(KST)에 실행된다. Actions 탭에서 수동으로 실행할 수도 있다.
+
+1. `scripts/fetch_scholar.py`로 공개 Scholar 프로필에서 지표를 가져온다. 실패하면(접근 차단 등) 기존 값을 그대로 둔다.
+2. `scripts/build.py`로 HTML을 다시 만든다.
+3. 파일이 바뀐 경우에만 commit하고 push한다.
+
+## Repository Layout
+
+```
+index.html, research/, publications/, patents/, cv/   생성된 페이지
+journals/, conferences/                              publications로 가는 리다이렉트
+data/                                                 사이트 내용 (JSON)
+scripts/                                              build.py, fetch_scholar.py
+assets/                                               글꼴, 이미지, 아이콘
+styles.css, js/common.js                              스타일과 공통 스크립트
+.github/workflows/scholar.yml                         Scholar 자동 갱신
+```
+
+## License
+
+글꼴(Pretendard)은 `assets/fonts/Pretendard-OFL-LICENSE.txt`의 OFL 라이선스를 따른다.
