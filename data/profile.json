@@ -72,6 +72,17 @@
   ],
   "academic_activities": [
     {
+      "date": "2026.11.",
+      "description": "전력전자학회 2026년도 추계학술대회, 대한민국",
+      "badges": [
+        "oral",
+        "award"
+      ],
+      "award": "KIPE 학술대회 우수논문상",
+      "paper": "머신러닝 기반 EV 충전용 CLLC 공진형 컨버터의 다목적 파라미터 최적화",
+      "image": "assets/images/news/award-kipe-2026-fall.webp"
+    },
+    {
       "date": "2026.09.",
       "description": "2026 Energy Conversion Congress & Expo Europe (ECCE Europe), Valencia, Spain",
       "badges": [

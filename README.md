@@ -11,7 +11,7 @@
 | 항목 | 내용 |
 |---|---|
 | 방식 | `data/*.json`에 내용을 두고, 빌드 스크립트가 HTML을 미리 생성한다. 별도 프레임워크나 패키지 설치가 없다. |
-| 페이지 | About, Research, Publications, Patents, CV |
+| 페이지 | About, Research, Publications, Patents, News, CV |
 | 글꼴 | Pretendard (subset, OFL 라이선스 파일 포함) |
 | 자동 갱신 | GitHub Actions가 하루 두 번 Google Scholar 지표를 가져와 변경이 있으면 commit한다. |
 
@@ -34,7 +34,7 @@ flowchart LR
 python scripts/build.py
 ```
 
-저장소 루트에서 실행하면 `index.html`, `research/`, `publications/`, `patents/`, `404.html`, `sitemap.xml`이 다시 만들어진다.
+저장소 루트에서 실행하면 `index.html`, `research/`, `publications/`, `patents/`, `news/`, `404.html`, `sitemap.xml`이 다시 만들어진다.
 `journals/`와 `conferences/`는 `publications/`로 보내는 리다이렉트 페이지다. `cv/index.html`은 본문 일부만 생성하고, 나머지 스타일과 스크립트는 직접 작성한 것이다.
 빌드 후 생성된 HTML을 함께 commit한다.
 
@@ -45,6 +45,24 @@ python scripts/build.py
 | `data/journals.json`, `data/conferences.json` | 논문 목록(저널 SCI/KCI, 학회 국제/국내) |
 | `data/patents.json` | 특허 목록(등록, 출원) |
 | `data/scholar.json` | Google Scholar 지표(자동 갱신) |
+
+### News 탭
+
+News는 따로 관리하지 않는다. 논문, 특허, `award` 배지가 붙은 학술 활동에서 자동으로 만들어진다.
+
+- 증서 그림: 그림을 `assets/images/news/`에 넣고 해당 항목에 `"image": "assets/images/news/파일명.webp"`를 추가한다. 특허는 `data/patents.json`, 상장은 `data/profile.json`의 `academic_activities`이다.
+- 수상 이름: 같은 활동 항목에 `"award": "상 이름"`을 추가한다.
+- 특허증의 등록사항 쪽에는 발명자의 주소와 생년월일이 있으므로 올리지 않는다.
+
+### 논문 첫 쪽 그림
+
+SCI 논문은 `data/journals.json`에 `"image"`와 `"license"`를 함께 넣으면 첫 쪽 그림이 나온다. 둘 중 `license`가 없으면 빌드가 멈춘다. 오픈액세스 논문은 `CC BY 4.0` 또는 `CC BY-NC-ND 4.0`, 그 외에는 `© 2025 IEEE` 같은 저작권 표시를 쓴다. 전문 PDF는 올리지 않는다.
+
+증서와 첫 쪽 그림은 Publications, Patents, News에 함께 나오고, 누르면 같은 화면에서 크게 보인다. 상장은 `data/profile.json`의 `"paper"`가 학회 논문 제목과 같으면 그 논문 옆에도 나온다.
+
+### Research 탭
+
+`data/research.json`의 `figure`는 그림 종류(`space`, `flux`, `focus`, `solar`), `papers`는 연결할 논문 제목의 일부이다. 일치하는 논문이 없으면 빌드가 멈춘다.
 
 ## Automatic Scholar Update
 
@@ -57,12 +75,12 @@ python scripts/build.py
 ## Repository Layout
 
 ```
-index.html, research/, publications/, patents/, cv/   생성된 페이지
+index.html, research/, publications/, patents/, news/, cv/   생성된 페이지
 journals/, conferences/                              publications로 가는 리다이렉트
 data/                                                 사이트 내용 (JSON)
 scripts/                                              build.py, fetch_scholar.py
-assets/                                               글꼴, 이미지, 아이콘
-styles.css, js/common.js                              스타일과 공통 스크립트
+assets/                                               글꼴, 이미지, 아이콘, 그림 데이터(figures)
+styles.css, js/                                       스타일, 공통 스크립트, 움직이는 그림(scene, hero, flux, field, focus)
 .github/workflows/scholar.yml                         Scholar 자동 갱신
 ```
 

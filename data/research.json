@@ -2,23 +2,68 @@
   "current": [
     {
       "title": "Neural-Network-Assisted Optimization of High-Frequency Transformers",
-      "description": "Multi-objective design of high-frequency transformers using neural-network surrogate models of finite element simulations."
+      "description": "Multi-objective design of high-frequency transformers using neural-network surrogate models of finite element simulations.",
+      "area": "Design optimization",
+      "figure": "space",
+      "papers": [
+        "Neural-Network-Assisted Multi-Objective",
+        "CLLC 컨버터용 고주파 변압기"
+      ]
     },
     {
       "title": "Optimal Planar Transformer Design Based on Reinforcement Learning",
-      "description": "Finding optimal planar transformer design using reinforcement learning."
+      "description": "Finding optimal planar transformer design using reinforcement learning.",
+      "area": "High-frequency magnetics",
+      "figure": "flux",
+      "papers": [
+        "강화학습 기반 DAB 컨버터용",
+        "Optimal Design of Planar Transformers",
+        "머신러닝 기반 DAB 컨버터용 평면"
+      ]
     },
     {
       "title": "Machine Learning Based Magnetic Field Focusing",
-      "description": "Implementing magnetic field focusing in three-dimensional space using machine learning."
+      "description": "Implementing magnetic field focusing in three-dimensional space using machine learning.",
+      "area": "Magnetic field focusing",
+      "figure": "focus",
+      "papers": [
+        "2D 루프코일 자기장 집속 기술",
+        "3D 독립 자기장 집속",
+        "3축 분리 자기장 집속"
+      ]
     }
   ],
   "earlier": [
-    {"title": "Grid-forming inverter control and islanding detection", "role": "core"},
-    {"title": "Non-isolated step-down DC transformer based on DCM (MMC-derived topology)", "role": "core"},
-    {"title": "MMC-based DC railway feeding system and MVDC/MVAC converter station", "role": "supporting"},
-    {"title": "Impedance-transforming synchronous rectifier for EV wireless charging", "role": "supporting"},
-    {"title": "Electrosurgical generator filter and electrode design", "role": "supporting"},
-    {"title": "5.8 GHz RF power amplifier driving architectures for wireless power transfer", "role": "supporting"}
+    {
+      "title": "Grid-forming inverter control and islanding detection",
+      "role": "core",
+      "area": "Renewable energy and grid",
+      "figure": "solar",
+      "papers": [
+        "Feedforward Droop Control",
+        "Seamless Transition Control",
+        "Enhanced Islanding Detection"
+      ]
+    },
+    {
+      "title": "Non-isolated step-down DC transformer based on DCM (MMC-derived topology)",
+      "role": "core"
+    },
+    {
+      "title": "MMC-based DC railway feeding system and MVDC/MVAC converter station",
+      "role": "supporting"
+    },
+    {
+      "title": "Impedance-transforming synchronous rectifier for EV wireless charging",
+      "role": "supporting"
+    },
+    {
+      "title": "Electrosurgical generator filter and electrode design",
+      "role": "supporting"
+    },
+    {
+      "title": "5.8 GHz RF power amplifier driving architectures for wireless power transfer",
+      "role": "supporting"
+    }
   ]
 }

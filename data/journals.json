@@ -6,7 +6,9 @@
       "highlight": "Min S. Kim",
       "venue": "IEEE Access",
       "date": "2026.08.",
-      "url": "https://doi.org/10.1109/ACCESS.2026.3727462"
+      "url": "https://doi.org/10.1109/ACCESS.2026.3727462",
+      "image": "assets/images/papers/access-2026.webp",
+      "license": "CC BY 4.0"
     },
     {
       "title": "Feedforward Droop Control for Reactive Power Balancing in Grid-Forming Inverters With Line Impedance Compensation",
@@ -14,7 +16,9 @@
       "highlight": "Min S. Kim",
       "venue": "IEEE Transactions on Industrial Electronics",
       "date": "2025.11.",
-      "url": "https://doi.org/10.1109/TIE.2025.3613647"
+      "url": "https://doi.org/10.1109/TIE.2025.3613647",
+      "image": "assets/images/papers/tie-2025-droop.webp",
+      "license": "© 2025 IEEE"
     },
     {
       "title": "A machine learning optimized Dielectric Ultra-focused Oscillatory (DUO) electrode for low temperature electrosurgery",
@@ -22,7 +26,9 @@
       "highlight": "Min S. Kim",
       "venue": "Scientific Reports",
       "date": "2025.07.",
-      "url": "https://doi.org/10.1038/s41598-025-12578-3"
+      "url": "https://doi.org/10.1038/s41598-025-12578-3",
+      "image": "assets/images/papers/scirep-2025.webp",
+      "license": "CC BY-NC-ND 4.0"
     },
     {
       "title": "Seamless Transition Control Method of Grid-connected Inverters under Unbalanced Voltage Conditions",
@@ -30,7 +36,9 @@
       "highlight": "Min S. Kim",
       "venue": "IEEE Open Journal of Power Electronics",
       "date": "2025.07.",
-      "url": "https://doi.org/10.1109/OJPEL.2025.3591640"
+      "url": "https://doi.org/10.1109/OJPEL.2025.3591640",
+      "image": "assets/images/papers/ojpel-2025.webp",
+      "license": "CC BY-NC-ND 4.0"
     },
     {
       "title": "Enhanced Islanding Detection for GFM and GFL Inverters Using Negative Sequence Current Injection",
@@ -38,7 +46,9 @@
       "highlight": "Min S. Kim",
       "venue": "IEEE Transactions on Industrial Electronics",
       "date": "2025.03.",
-      "url": "https://doi.org/10.1109/TIE.2025.3549103"
+      "url": "https://doi.org/10.1109/TIE.2025.3549103",
+      "image": "assets/images/papers/tie-2025-islanding.webp",
+      "license": "© 2025 IEEE"
     },
     {
       "title": "A DCM-Based Non-Isolated Step-Down DC Transformer",
@@ -46,7 +56,9 @@
       "highlight": "Minseung Kim",
       "venue": "MDPI Energies",
       "date": "2024.02.",
-      "url": "https://doi.org/10.3390/en17040940"
+      "url": "https://doi.org/10.3390/en17040940",
+      "image": "assets/images/papers/energies-2024.webp",
+      "license": "CC BY 4.0"
     }
   ],
   "kci": [

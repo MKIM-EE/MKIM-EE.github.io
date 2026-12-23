@@ -5,7 +5,7 @@ Usage (from repo root):  python scripts/build.py
 Re-run this whenever data/*.json changes, then commit the regenerated HTML.
 
 Generated files:
-    index.html, research/index.html, publications/index.html, patents/index.html, 404.html, sitemap.xml
+    index.html, research/index.html, publications/index.html, patents/index.html, news/index.html, 404.html, sitemap.xml
     journals/index.html, conferences/index.html  (redirects to /publications/)
 Partly generated:
     cv/index.html   (header, footer and both CV bodies between <!--BUILD:...--> markers;
@@ -26,6 +26,7 @@ NAV = [  # (label, path, key)
     ("Research", "research/", "research"),
     ("Publications", "publications/", "publications"),
     ("Patents", "patents/", "patents"),
+    ("News", "news/", "news"),
     ("CV", "cv/", "cv"),
 ]
 
@@ -71,11 +72,11 @@ def head(title, desc, path, prefix, extra=""):
 <meta property="og:url" content="{url}" />
 <meta property="og:title" content="{esc(title)}" />
 <meta property="og:description" content="{esc(desc)}" />
-<meta property="og:image" content="{SITE}/assets/images/mkim.jpg" />
-<meta name="twitter:card" content="summary" />
+<meta property="og:image" content="{SITE}/assets/images/og.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="{esc(title)}" />
 <meta name="twitter:description" content="{esc(desc)}" />
-<meta name="twitter:image" content="{SITE}/assets/images/mkim.jpg" />
+<meta name="twitter:image" content="{SITE}/assets/images/og.jpg" />
 <link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="{prefix}styles.css" />
 {extra}</head>"""
@@ -100,48 +101,109 @@ def footer():
     return f'<footer class="site-footer"><div class="wrap">&copy; {SITE_NAME}</div></footer>'
 
 
-def scripts(prefix):
-    return f'<script src="{prefix}js/common.js"></script>\n<script>initSite();</script>'
+def scripts(prefix, extra=()):
+    more = "".join(f'\n<script src="{prefix}js/{e[0]}"{e[1]}></script>' for e in extra)
+    return f'<script src="{prefix}js/common.js"></script>\n<script>initSite();</script>{more}'
 
 
-def page(title, desc, path, active, body, head_extra=""):
+def page(title, desc, path, active, body, head_extra="", hero="", js=()):
     prefix = "../" * path.count("/")
     return f"""<!DOCTYPE html>
 <html lang="en">
 {head(title, desc, path, prefix, head_extra)}
-<body>
+<body{' class="home"' if hero else ''}>
 {header(active, prefix)}
-<main id="main" class="wrap">
+{hero}<main id="main" class="wrap">
 {body}
 </main>
 {footer()}
-{scripts(prefix)}
+{scripts(prefix, js)}
 </body>
 </html>
 """
 
 
 # ---------- renderers ----------
-def item(title, url, authors_html, meta_html):
+def item(title, url, authors_html, meta_html, attrs="", extra=""):
     t = (f'<a class="t" href="{esc(url)}" target="_blank" rel="noopener noreferrer">{esc(title)}</a>'
          if url else f'<div class="t">{esc(title)}</div>')
     a = f'<div class="a">{authors_html}</div>' if authors_html else ""
-    return f'<div class="item">{t}{a}<div class="m">{meta_html}</div></div>'
+    return f'<div class="item"{attrs}>{t}{a}<div class="m">{meta_html}</div>{extra}</div>'
 
 
-def pub_group(label, items):
+BIB_KEYS = {}  # key -> times used, so every BibTeX key on the page is unique
+
+
+def bibtex(it, journal):
+    """BibTeX entry built only from the fields in data/*.json."""
+    names = [n.strip() for n in re.split(r",\s*and\s+|\s+and\s+|\s*&\s*|,", it["authors"]) if n.strip()]
+    y, m = re.findall(r"\d+", it["date"])[:2]
+    last = names[0].split()[-1].lower() if names[0].isascii() else "kim" if names[0].startswith("김") else "ref"
+    word = next((w.lower() for w in re.findall(r"[A-Za-z]{4,}", it["title"])), "paper")
+    doi = re.search(r"doi\.org/(.+)$", it.get("url") or "")
+    key = f"{last}{y}{word}"
+    BIB_KEYS[key] = BIB_KEYS.get(key, 0) + 1
+    if BIB_KEYS[key] > 1:
+        key += chr(96 + BIB_KEYS[key])
+    rows = [("title", "{" + it["title"] + "}"), ("author", " and ".join(names)),
+            ("journal" if journal else "booktitle", it["venue"].replace("&", r"\&")), ("year", y), ("month", str(int(m)))]
+    if doi:
+        rows.append(("doi", doi.group(1)))
+    return ("@article{" if journal else "@inproceedings{") + f"{key},\n" + ",\n".join(f"  {k} = {{{v}}}" for k, v in rows) + "\n}"
+
+
+LICENSES = {"CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
+            "CC BY-NC-ND 4.0": "https://creativecommons.org/licenses/by-nc-nd/4.0/"}
+
+
+def picture(img, alt, note=""):
+    """Thumbnail that opens in the page's viewer (js/common.js); without JavaScript it is a plain link."""
+    if not img:
+        return ""
+    if not (ROOT / img).is_file():
+        sys.exit(f"image not found: {img}")
+    return (f'<div class="cert"><a href="../{esc(img)}" data-view="{esc(alt)}"><img src="../{esc(img)}" alt="{esc(alt)}" width="900" height="1240" loading="lazy"></a>{note}</div>')
+
+
+def first_page(it):
+    """First page of a paper with its license or copyright line, which is required next to "image"."""
+    if not it.get("image"):
+        return ""
+    lic = it.get("license")
+    if not lic:
+        sys.exit(f'journals.json: "{it["title"]}" has an image but no license')
+    note = (f'<a class="lic" href="{LICENSES[lic]}" target="_blank" rel="noopener noreferrer">{lic}</a>' if lic in LICENSES
+            else f'<span class="lic">{esc(lic)}</span>')
+    return picture(it["image"], f'First page: {it["title"]}', note)
+
+
+def award_picture(a):
+    return picture(a.get("image"), f'{a["award"]}: {a["paper"]}', '<span class="lic">Award</span>') if a else ""
+
+
+def pub_group(label, items, journal, awards=None):
     rows = "\n".join(
         item(it["title"], it.get("url"), highlight(it["authors"], it.get("highlight")),
-             f'<em>{esc(it["venue"])}</em>, {esc(it["date"])}')
+             f'<em>{esc(it["venue"])}</em>, {esc(it["date"])}', f' data-k="{label.lower()}"',
+             f'<button class="bib" type="button" hidden data-bib="{esc(bibtex(it, journal))}">Copy BibTeX</button>{first_page(it)}{award_picture((awards or {}).get(it["title"]))}')
         for it in items
     )
-    return f'<h3>{label}</h3>\n<div class="list">\n{rows}\n</div>'
+    return f'<div class="group"><h3>{label}</h3>\n<div class="list">\n{rows}\n</div></div>'
+
+
+def filter_bar(options, placeholder):
+    """Filled in by js/common.js; stays hidden without JavaScript."""
+    b = "".join(f'<button type="button" data-f="{k}" aria-pressed="{"true" if i == 0 else "false"}">{esc(l)}</button>'
+                for i, (k, l) in enumerate(options))
+    return (f'<div class="filter" hidden><input type="search" placeholder="{esc(placeholder)}" aria-label="{esc(placeholder)}">'
+            f'<div class="chips" role="group" aria-label="Filter">{b}</div><p class="none" role="status" hidden>No matching entries.</p></div>')
 
 
 def patent_list(items):
     rows = "\n".join(
         item(it["title"], None, highlight(it["authors"], it.get("highlight")),
-             f'Patent No. {esc(it["number"])}, {esc(it["date"])}')
+             f'Patent No. {esc(it["number"])}, {esc(it["date"])}',
+             extra=picture(it.get("image"), f'Certificate: {it["title"]}'))
         for it in items
     )
     return f'<div class="list">\n{rows}\n</div>'
@@ -162,17 +224,26 @@ def group_by_role(services):
 
 
 # ---------- pages ----------
-def build_home(prof, sc):
-    name_ko = f' <br><span class="ko">{esc(prof["name_ko"])}</span>' if prof.get("name_ko") else ""
-    lede = f'{esc(prof["title"])}<br>{esc(prof["affiliation"])}'
-    tagline = (f'<p class="lede" style="margin-top:10px">{esc(prof["tagline"])}</p>'
-               if prof.get("tagline") else "")
+def area_tiles(res):
+    return "\n".join(
+        f'<a href="research/#{esc(p["figure"])}"><img src="assets/images/{esc(p["figure"])}.webp" width="1200" height="750" alt="" loading="lazy">'
+        f'<b>{esc(p["area"])}</b></a>' for p in res["current"] + [e for e in res["earlier"] if e.get("figure")])
+
+
+def build_home(prof, sc, res):
     links = "".join(
         f'<a class="u" href="{esc(l["url"])}" target="_blank" rel="noopener noreferrer">{esc(l["label"])}</a>'
         for l in prof["links"])
-    stats = (f'<p class="stats"><a href="{esc(sc["url"])}" target="_blank" rel="noopener noreferrer" '
-             f'title="Google Scholar"><b>{sc["citations"]}</b> citations &nbsp;&middot;&nbsp; h-index '
-             f'<b>{sc["h_index"]}</b> &nbsp;&middot;&nbsp; i10-index <b>{sc["i10_index"]}</b></a></p>')
+    stats = (f'<a class="stats" href="{esc(sc["url"])}" target="_blank" rel="noopener noreferrer" title="Google Scholar">'
+             + "".join(f'<span>{l}<b>{sc[k]}</b></span>' for l, k in
+                       (("Citations", "citations"), ("h-index", "h_index"), ("i10-index", "i10_index"))) + "</a>")
+    blades = (ROOT / "scripts" / "hero_blades.svg").read_text(encoding="utf-8")
+    hero = f"""<section class="hero"><div class="scene dawn"><div class="stage">
+<img src="assets/images/dawn.webp" width="2400" height="1125" alt="Illustration of an offshore wind farm at dawn" fetchpriority="high">{blades}<canvas aria-hidden="true"></canvas></div>
+<button class="pause" type="button" hidden>Pause</button></div>
+<div class="over"><h1 class="name">{esc(prof["name"])}<span lang="ko">{esc(prof.get("name_ko", ""))}</span></h1>
+<p class="lede">{esc(prof["title"])}, {esc(prof["affiliation"])}</p></div></section>
+"""
 
     edu = "\n".join(
         f'<div class="item"><div class="date">{esc(e["period"])}</div><div class="t">{esc(e["degree"])}</div>'
@@ -189,31 +260,31 @@ def build_home(prof, sc):
         f'<div class="t" style="font-weight:500">{esc(a["description"])}{badges(a.get("badges"))}</div></div>'
         for a in acts)
 
-    body = f"""<section class="hero"><div>
-<h1 class="name">{esc(prof["name"])}{name_ko}</h1>
-<p class="lede">{lede}</p>
-{tagline}
-{stats}
+    body = f"""<div class="about"><aside class="side"><img class="photo" src="assets/images/mkim.webp" alt="{esc(prof["name"])}" width="480" height="600">
 <p class="contact"><a class="u" href="mailto:{esc(prof["email"])}">{esc(prof["email"])}</a>{links}</p>
-</div>
-<img class="photo" src="{esc(prof["photo"])}" alt="{esc(prof["name"])}" width="120" height="150"></section>
-
-<section class="row"><h2 class="label">Education</h2><div>
+{stats}</aside>
+<div class="facts">
+<section class="row"><h2>Education</h2><div>
 {edu}
 </div></section>
 
-<section class="row"><h2 class="label">Experience</h2><div>
+<section class="row"><h2>Experience</h2><div>
 {exp}
 </div></section>
 
-<section class="row"><h2 class="label">Academic<br>service</h2><div>
+<section class="row"><h2>Academic service</h2><div>
 {svc}
 </div></section>
 
-<section class="row"><h2 class="label">Academic<br>activities</h2><div>
+<section class="row"><h2>Academic activities</h2><div>
 <details class="fold"><summary>Show all ({len(acts)})</summary>
 {act_rows}
 </details>
+</div></section>
+</div></div>
+
+<section class="areas"><h2>Research</h2><div class="tiles">
+{area_tiles(res)}
 </div></section>"""
 
     person = {
@@ -237,55 +308,120 @@ def build_home(prof, sc):
         "Minseung Kim | Ph.D. Student @ Hanyang Univ.",
         "김민승 (Minseung Kim) | 한양대학교 전자공학부 박사과정. Ph.D. Student at Hanyang University "
         "specializing in Power Electronics, High-Frequency Transformer, and Machine Learning.",
-        "", "about", body, extra))
+        "", "about", body, extra, hero, (("scene.js", ""), ("hero.js", ""))))
 
 
 def slug(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 
-def build_research(res, prof):
+FIGURES = {  # figure key: (alt text, caption, live canvas)
+    "space": ("Loss against volume for thousands of transformer designs, with six optimal cores drawn to scale",
+              "Each dot is one design of a generic 5 kW transformer. The dark curve is the best trade-off between loss and volume, and six optimal cores are drawn to scale.", False),
+    "flux": ("Flux density, flux lines and finite element mesh in a planar transformer cross-section",
+             "Finite element solution of a generic planar transformer with eight copper layers. Move the pointer over the figure to read the flux density.", True),
+    "focus": ("Relief of a focused magnetic field above a coil array",
+              "Magnetic field above a generic 6 by 6 coil array. Move the pointer over the figure and the coil currents are recalculated to follow it.", True),
+    "solar": ("Illustration of a photovoltaic plant and its transmission line", "", False),
+}
+
+
+def related(keys, pubs):
+    """Papers named by a title fragment in research.json; stops the build when a fragment matches nothing."""
+    out = []
+    for k in keys:
+        hit = [p for p in pubs if k in p["title"]]
+        if not hit:
+            sys.exit(f'research.json: no paper title contains "{k}"')
+        out.append(hit[0])
+    return out
+
+
+def project(p, pubs):
+    alt, cap, live = FIGURES[p["figure"]]
+    img = f'<img src="../assets/images/{p["figure"]}.webp" width="1200" height="750" alt="{esc(alt)}" loading="lazy">'
+    if live:
+        img = (f'<div class="scene {p["figure"]}">{img}<canvas aria-hidden="true"></canvas><output class="probe" hidden></output>'
+               '<button class="pause" type="button" hidden>Pause</button></div>')
+    cap = f"<figcaption>{esc(cap)}</figcaption>" if cap else ""
+    desc = f'<p class="d">{esc(p["description"])}</p>' if p.get("description") else ""
+    papers = "\n".join(item(x["title"], x.get("url"), "", f'<em>{esc(x["venue"])}</em>, {esc(x["date"])}') for x in related(p["papers"], pubs))
+    return (f'<article class="proj" id="{p["figure"]}"><figure>{img}{cap}</figure><div><p class="area">{esc(p["area"])}</p>'
+            f'<h2>{esc(p["title"])}</h2>{desc}<div class="list">{papers}</div></div></article>')
+
+
+def build_research(res, prof, jr, conf):
     for e in res["earlier"]:  # fail loudly on a typo in role
         if e["role"] not in ("core", "supporting"):
             sys.exit(f'research.json: unknown role in "{e["title"]}"')
-    cards = "\n".join(
-        f'<article class="proj"><h3>{esc(p["title"])}</h3><p>{esc(p["description"])}</p></article>'
-        for p in res["current"])
+    pubs = jr["sci"] + jr["kci"] + conf["international"] + conf["domestic"]
+    pictured = [e for e in res["earlier"] if e.get("figure")]
+    cards = "\n".join(project(p, pubs) for p in res["current"] + pictured)
     older = "\n".join(
-        f'<div class="item"><div class="t" style="font-weight:500">{esc(e["title"])}'
+        f'<div class="item"><div class="t">{esc(e["title"])}'
         f'<span class="badge{" award" if e["role"] == "core" else ""}">{"Core" if e["role"] == "core" else "Supporting"}</span></div></div>'
-        for e in res["earlier"])
+        for e in res["earlier"] if e not in pictured)
     tags = "".join(f"<li>{esc(k)}</li>" for k in prof["research_interests"])
     body = f"""<section class="page-head"><h1 class="title">Research</h1>
 <ul class="tags" aria-label="Research interests">{tags}</ul></section>
-<section class="row"><h2 class="label">Current</h2><div class="projects">
+<div class="projects">
 {cards}
-</div></section>
-<section class="row"><h2 class="label">Earlier<br>work</h2><div>
+</div>
+<section class="row"><h2>Earlier work</h2><div>
 {older}
 </div></section>"""
     write("research/index.html", page(
         "Research | Kim, Minseung",
         "Research of Minseung Kim: machine learning-based optimal design of high-frequency transformers and magnetic components.",
-        "research/", "research", body))
+        "research/", "research", body,
+        js=(("scene.js", ""), ("flux.js", ' data-base="../assets/figures/"'), ("field.js", ""), ("focus.js", ""))))
 
 
-def build_publications(jr, conf):
+def build_news(prof, jr, conf, pat):
+    """Papers, awards and patents in one dated list. Certificates come from optional "image" fields in the data."""
+    def ym(d):
+        n = [int(x) for x in re.findall(r"\d+", d)]
+        return n[0], n[1]
+    rows = [(ym(p["date"]), "paper", kind, p["title"], p.get("url"), p["venue"], first_page(p))
+            for kind, ps in (("Journal paper", jr["sci"] + jr["kci"]), ("Conference paper", conf["international"] + conf["domestic"])) for p in ps]
+    rows += [(ym(a["date"]), "award", "Award", a.get("award") or a["description"], None, " / ".join(x for x in (a.get("paper"), a["description"]) if x) if a.get("award") else "",
+              picture(a.get("image"), f'Certificate: {a.get("award") or a["description"]}'))
+             for a in prof["academic_activities"] if "award" in (a.get("badges") or [])]
+    rows += [(ym(p["date"]), "patent", kind, p["title"], None, f'No. {p["number"]}', picture(p.get("image"), f'Certificate: {p["title"]}'))
+             for kind, ps in (("Patent registered", pat["registration"]), ("Patent applied", pat["application"])) for p in ps]
+    order = {"award": 0, "patent": 1, "paper": 2}
+    rows.sort(key=lambda r: (-r[0][0], -r[0][1], order[r[1]]))
+    years = {}
+    for (y, m), k, kind, title, url, sub, pic in rows:
+        t = (f'<a class="t" href="{esc(url)}" target="_blank" rel="noopener noreferrer">{esc(title)}</a>' if url else f'<div class="t">{esc(title)}</div>')
+        meta = f'<div class="m">{esc(sub)}</div>' if sub else ""
+        years.setdefault(y, []).append(f'<div class="item news {k}" data-k="{k}"><div class="date">{y}.{m:02d}</div><div><div class="kind">{kind}</div>{t}{meta}</div>{pic}</div>')
+    body = f"""<section class="page-head"><h1 class="title">News</h1>
+{filter_bar((("", "All"), ("award", "Awards"), ("patent", "Patents"), ("paper", "Papers")), "Search news")}</section>
+""" + "\n".join(f'<section class="row group"><h2>{y}</h2><div>\n' + "\n".join(v) + "\n</div></section>" for y, v in years.items())
+    write("news/index.html", page("News | Kim, Minseung", "Papers, awards and patents of Minseung Kim.", "news/", "news", body))
+
+
+def build_publications(jr, conf, prof):
+    awards = {a["paper"]: a for a in prof["academic_activities"] if a.get("paper")}
+    unknown = set(awards) - {p["title"] for p in conf["international"] + conf["domestic"]}
+    if unknown:
+        sys.exit(f"profile.json: award paper not in conferences.json: {unknown}")
     nj, nc = len(jr["sci"]) + len(jr["kci"]), len(conf["international"]) + len(conf["domestic"])
     body = f"""<section class="page-head"><h1 class="title">Publications</h1>
-<nav class="subnav" aria-label="Sections"><a href="#journals">Journals</a><a href="#conferences">Conferences</a></nav>
+{filter_bar((("", "All"), ("sci", "SCI"), ("kci", "KCI"), ("international", "International"), ("domestic", "Domestic")), "Search title, author or venue")}
 </section>
 
 <section class="pub-section" id="journals">
 <h2>Journals <span class="count">{nj}</span></h2>
-{pub_group("SCI", jr["sci"])}
-{pub_group("KCI", jr["kci"])}
+{pub_group("SCI", jr["sci"], True)}
+{pub_group("KCI", jr["kci"], True)}
 </section>
 
 <section class="pub-section" id="conferences">
 <h2>Conferences <span class="count">{nc}</span></h2>
-{pub_group("International", conf["international"])}
-{pub_group("Domestic", conf["domestic"])}
+{pub_group("International", conf["international"], False, awards)}
+{pub_group("Domestic", conf["domestic"], False, awards)}
 </section>"""
     write("publications/index.html", page(
         "Publications | Kim, Minseung",
@@ -333,13 +469,13 @@ def build_404():
     # 404 can be served from any path, so use root-relative asset paths.
     html = (html.replace('href="assets/', 'href="/assets/').replace('href="styles.css"', 'href="/styles.css"')
             .replace('src="js/common.js"', 'src="/js/common.js"'))
-    html = re.sub(r'<li><a href="(research/|publications/|patents/|cv/)"', lambda m: f'<li><a href="/{m.group(1)}"', html)
+    html = re.sub(r'<li><a href="(research/|publications/|patents/|news/|cv/)"', lambda m: f'<li><a href="/{m.group(1)}"', html)
     html = html.replace('<li><a href="./"', '<li><a href="/"').replace('<a class="brand" href="./">', '<a class="brand" href="/">')
     write("404.html", html)
 
 
 def build_sitemap():
-    urls = ["", "research/", "publications/", "patents/", "cv/"]
+    urls = ["", "research/", "publications/", "patents/", "news/", "cv/"]
     body = "\n".join(f"  <url><loc>{SITE}/{u}</loc></url>" for u in urls)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n'
                          f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}\n</urlset>\n')
@@ -485,10 +621,11 @@ def main():
     prof, jr, conf, pat, res = (load(f) for f in
                                 ("profile.json", "journals.json", "conferences.json", "patents.json", "research.json"))
     sc = load("scholar.json")
-    build_home(prof, sc)
-    build_research(res, prof)
-    build_publications(jr, conf)
+    build_home(prof, sc, res)
+    build_research(res, prof, jr, conf)
+    build_publications(jr, conf, prof)
     build_patents(pat)
+    build_news(prof, jr, conf, pat)
     build_redirects()
     build_404()
     build_sitemap()

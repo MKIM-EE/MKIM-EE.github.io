@@ -26,7 +26,7 @@ jobs:
         run: python scripts/build.py
       - name: Commit if changed
         run: |
-          FILES="data/scholar.json index.html research/index.html publications/index.html journals/index.html conferences/index.html patents/index.html cv/index.html 404.html sitemap.xml"
+          FILES="data/scholar.json index.html research/index.html publications/index.html journals/index.html conferences/index.html patents/index.html news/index.html cv/index.html 404.html sitemap.xml"
           if ! git diff --quiet -- $FILES; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
