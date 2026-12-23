@@ -385,10 +385,7 @@ def build_news(prof, jr, conf, pat):
     rows = [(ym(p["date"]), "paper", kind, p["title"], p.get("url"), p["venue"], first_page(p))
             for kind, ps in (("Journal paper", jr["sci"] + jr["kci"]), ("Conference paper", conf["international"] + conf["domestic"])) for p in ps]
     for a in prof["awards"]:
-        who = a.get("recipient")
-        if who and who != prof["name_ko"]:
-            who += " (co-author)"
-        sub = " / ".join(x for x in (a.get("paper"), a["event"], f"Recipient: {who}" if who else "") if x) if a.get("award") else ""
+        sub = " / ".join(x for x in (a.get("paper"), a["event"]) if x) if a.get("award") else ""
         rows.append((ym(a["date"]), "award", "Award", a.get("award") or a["event"], None, sub,
                      picture(a.get("image"), f'Certificate: {a.get("award") or a["event"]}, {a["event"]}')))
     rows += [(ym(p["date"]), "patent", kind, p["title"], None, f'No. {p["number"]}', picture(p.get("image"), f'Certificate: {p["title"]}'))

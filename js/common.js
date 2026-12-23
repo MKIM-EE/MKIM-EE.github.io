@@ -6,10 +6,20 @@
  */
 
 function initSite() {
+    _initHeader();
     _initMenu();
     _initFilter();
     _initBib();
     _initViewer();
+}
+
+/** Home only: the header is clear over the banner and turns white after scrolling */
+function _initHeader() {
+    const header = document.querySelector('.home .site-header');
+    if (!header) return;
+    const set = () => header.classList.toggle('solid', window.scrollY > 24);
+    window.addEventListener('scroll', set, { passive: true });
+    set();
 }
 
 function _initMenu() {

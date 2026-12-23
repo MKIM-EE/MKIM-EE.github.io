@@ -44,7 +44,8 @@ a.u:hover, a.t:hover { text-decoration-color: currentColor; }
 
 /* ---------- shell ---------- */
 .wrap { max-width: calc(var(--measure) + 2*var(--pad)); margin: 0 auto; padding: 0 var(--pad); }
-.site-header { padding: 20px 0; position: relative; z-index: 10; }
+.site-header { padding: 12px 0; position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
+html { scroll-padding-top: 84px; }
 .site-header .wrap { max-width: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .brand { font-weight: 700; font-size: 18px; }
 .nav { display: flex; gap: 28px; list-style: none; font-size: 16px; font-weight: 500; }
@@ -54,7 +55,10 @@ a.u:hover, a.t:hover { text-decoration-color: currentColor; }
 .site-footer { font-size: 15px; color: var(--muted); padding: 40px 0 56px; margin-top: 72px; }
 
 /* ---------- home banner ---------- */
-.home .site-header { position: absolute; left: 0; right: 0; top: 0; color: #fff; }
+/* clear over the picture at the top, white once the page scrolls (common.js sets .solid) */
+.home .site-header { position: fixed; left: 0; right: 0; transition: background-color .2s, color .2s; }
+.home .site-header:not(.solid) { background: none; border-color: transparent; color: #fff; }
+@media (scripting: none) { .home .site-header { position: absolute; } }
 .hero { position: relative; height: min(88vh, 900px); min-height: 540px; overflow: hidden; color: #fff; background: #3e6283; }
 .scene.dawn { position: absolute; inset: 0; container-type: size; }
 /* the stage keeps the picture's aspect ratio and covers the banner; --fx is the horizontal focus */
@@ -74,7 +78,7 @@ h1.name span { display: block; font-size: .42em; font-weight: 500; letter-spacin
 
 /* ---------- home ---------- */
 .about { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: clamp(36px, 6vw, 96px); padding: clamp(36px, 4.5vw, 64px) 0 clamp(24px, 3vw, 40px); align-items: start; }
-.side { position: sticky; top: 28px; }
+.side { position: sticky; top: 92px; }
 .photo { width: 100%; border-radius: 4px; }
 .contact { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-size: 16px; margin: 20px 0 22px; }
 .stats { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 16px; }
@@ -183,7 +187,7 @@ figcaption { font-size: 15px; color: var(--muted); margin-top: 10px; text-wrap: 
   .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; gap: 4px; background: #fff; color: var(--ink); border-bottom: 1px solid var(--line); padding: 8px var(--pad) 18px; }
   .nav a { display: inline-block; padding: 8px 0; }
   .nav.open { display: flex; }
-  .site-header { padding: 10px 0; }
+  .site-header { padding: 8px 0; }
   .side { grid-template-columns: 92px minmax(0, 1fr); gap: 20px; }
   .facts .row { grid-template-columns: minmax(0, 1fr); padding: 28px 0; }
   .pub-section .item:has(.cert) { padding-right: 96px; min-height: 164px; }
