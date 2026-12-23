@@ -1,7 +1,7 @@
 # MKIM-EE.github.io
 
 개인 홈페이지의 소스 저장소. GitHub Pages로 배포되며 주소는 https://mkim-ee.github.io/ 이다.
-연구 소개, 논문 목록, 특허, CV를 정적 HTML로 제공한다.
+연구 소개, 논문 목록, 특허와 등록 프로그램, CV를 정적 HTML로 제공한다.
 
 ![GitHub Pages](https://img.shields.io/badge/GitHub-Pages-222222?style=flat-square)
 ![Python](https://img.shields.io/badge/build-Python%203.12%20(stdlib%20only)-3776AB?style=flat-square)
@@ -11,7 +11,7 @@
 | 항목 | 내용 |
 |---|---|
 | 방식 | `data/*.json`에 내용을 두고, 빌드 스크립트가 HTML을 미리 생성한다. 별도 프레임워크나 패키지 설치가 없다. |
-| 페이지 | About, Research, Publications, Patents, News, CV |
+| 페이지 | About, Research, Publications, IP, News, CV |
 | 글꼴 | Pretendard (subset, OFL 라이선스 파일 포함) |
 | 자동 갱신 | GitHub Actions가 하루 두 번 Google Scholar 지표를 가져와 변경이 있으면 commit한다. |
 
@@ -34,8 +34,8 @@ flowchart LR
 python scripts/build.py
 ```
 
-저장소 루트에서 실행하면 `index.html`, `research/`, `publications/`, `patents/`, `news/`, `404.html`, `sitemap.xml`이 다시 만들어진다.
-`journals/`와 `conferences/`는 `publications/`로 보내는 리다이렉트 페이지다. `cv/index.html`은 본문 일부만 생성하고, 나머지 스타일과 스크립트는 직접 작성한 것이다.
+저장소 루트에서 실행하면 `index.html`, `research/`, `publications/`, `ip/`, `news/`, `404.html`, `sitemap.xml`이 다시 만들어진다.
+`journals/`와 `conferences/`는 `publications/`로, `patents/`는 `ip/`로 보내는 리다이렉트 페이지다. `cv/index.html`은 본문 일부만 생성하고, 나머지 스타일과 스크립트는 직접 작성한 것이다.
 빌드 후 생성된 HTML을 함께 commit한다.
 
 | 파일 | 내용 |
@@ -43,22 +43,23 @@ python scripts/build.py
 | `data/profile.json` | 프로필(이름, 소속, 연구 관심사, 링크) |
 | `data/research.json` | 연구 내용(현재, 이전) |
 | `data/journals.json`, `data/conferences.json` | 논문 목록(저널 SCI/KCI, 학회 국제/국내) |
-| `data/patents.json` | 특허 목록(등록, 출원) |
+| `data/projects.json` | 수행 과제(국가·공공 `national`, 기업 `industry`, 인력양성 `training`). 공개 저장소이므로 연구비, 참여율, 연구책임자는 적지 않는다 |
+| `data/patents.json` | 특허(등록 `registration`, 출원 `application`)와 등록 프로그램(`software`: 개발자 `authors`, 저작권자 `holder`) |
 | `data/scholar.json` | Google Scholar 지표(자동 갱신) |
 
 ### News 탭
 
-News는 따로 관리하지 않는다. 논문, 특허, 수상(`data/profile.json`의 `awards`)에서 자동으로 만들어진다.
+News는 따로 관리하지 않는다. 수상(`data/profile.json`의 `awards`), 특허와 프로그램, 저널 논문, 참석한 학회(`academic_activities`)에서 자동으로 만들어진다. 학회는 논문 수와 상관없이 한 줄이며, 학회 논문은 Publications에만 나온다.
 
-- 증서 그림: 그림을 `assets/images/news/`에 넣고 해당 항목에 `"image": "assets/images/news/파일명.webp"`를 추가한다. 특허는 `data/patents.json`, 상장은 `data/profile.json`의 `awards`이다.
+- 증서 그림: 그림을 `assets/images/news/`에 넣고 해당 항목에 `"image": "assets/images/news/파일명.webp"`를 추가한다. 특허와 프로그램은 `data/patents.json`, 상장은 `data/profile.json`의 `awards`이다.
 - 수상: `awards`에 날짜, 상 이름, 행사, 수상자(`recipient`), 논문, 그림을 적는다. 수상자는 기록용이며 화면에는 나오지 않는다.
-- 특허증의 등록사항 쪽에는 발명자의 주소와 생년월일이 있으므로 올리지 않는다.
+- 특허증의 등록사항 쪽에는 발명자의 주소와 생년월일이 있으므로 올리지 않는다. 프로그램 등록증은 아래쪽 2차원 바코드를 잘라내고 올린다.
 
 ### 논문 첫 쪽 그림
 
 SCI 논문은 `data/journals.json`에 `"image"`와 `"license"`를 함께 넣으면 첫 쪽 그림이 나온다. 둘 중 `license`가 없으면 빌드가 멈춘다. 오픈액세스 논문은 `CC BY 4.0` 또는 `CC BY-NC-ND 4.0`, 그 외에는 `© 2025 IEEE` 같은 저작권 표시를 쓴다. 전문 PDF는 올리지 않는다.
 
-증서와 첫 쪽 그림은 Publications, Patents, News에 함께 나오고, 누르면 같은 화면에서 크게 보인다. 상장은 `data/profile.json`의 `"paper"`가 학회 논문 제목과 같으면 그 논문 옆에도 나온다.
+증서와 첫 쪽 그림은 Publications, IP, News에 함께 나오고, 누르면 같은 화면에서 크게 보인다. 상장은 `data/profile.json`의 `"paper"`가 학회 논문 제목과 같으면 그 논문 옆에도 나온다.
 
 ### Research 탭
 
@@ -75,8 +76,8 @@ SCI 논문은 `data/journals.json`에 `"image"`와 `"license"`를 함께 넣으�
 ## Repository Layout
 
 ```
-index.html, research/, publications/, patents/, news/, cv/   생성된 페이지
-journals/, conferences/                              publications로 가는 리다이렉트
+index.html, research/, publications/, ip/, news/, cv/   생성된 페이지
+journals/, conferences/, patents/                    publications와 ip로 가는 리다이렉트
 data/                                                 사이트 내용 (JSON)
 scripts/                                              build.py, fetch_scholar.py
 assets/                                               글꼴, 이미지, 아이콘, 그림 데이터(figures)

@@ -73,7 +73,7 @@
   "academic_activities": [
     {
       "date": "2026.11.",
-      "description": "전력전자학회 2026년도 추계학술대회, 대한민국",
+      "description": "전력전자학회 2026년도 추계학술대회, 서울, 대한민국",
       "badges": [
         "oral",
         "award"
@@ -105,6 +105,13 @@
       "date": "2026.05.",
       "description": "The 10th International Power Electronics Conference (IPEC ECCE Asia 2026), Nagasaki, Japan",
       "badges": []
+    },
+    {
+      "date": "2025.12.",
+      "description": "전력전자학회 2025년도 추계학술대회, 서울, 대한민국",
+      "badges": [
+        "oral"
+      ]
     },
     {
       "date": "2025.07.",

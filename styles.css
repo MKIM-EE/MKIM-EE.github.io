@@ -111,7 +111,14 @@ h1.title { font-size: clamp(40px, 5.4vw, 76px); font-weight: 700; letter-spacing
 details.fold summary { cursor: pointer; font-weight: 600; padding: 2px 0 14px; }
 details.fold summary:hover { color: var(--accent); }
 
-/* ---------- publications, patents, news ---------- */
+.part { font-size: clamp(28px, 3vw, 42px); letter-spacing: -.035em; padding: 40px 0 8px; border-top: 1px solid var(--line); }
+.part .count, .row h3 .count { color: var(--muted); font-weight: 400; font-size: .7em; }
+#projects { margin-top: 32px; }
+#projects + .row { border-top: 0; padding-top: 24px; }
+.row > h3 { font-size: clamp(19px, 1.6vw, 23px); letter-spacing: -.02em; }
+.pj { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 2px 20px; }
+
+/* ---------- publications, ip, news ---------- */
 .subnav { display: flex; gap: 22px; margin-top: 18px; }
 .subnav a { text-decoration: underline; text-decoration-color: #a9b7c3; text-underline-offset: 4px; }
 .filter { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-top: 28px; }
@@ -131,7 +138,7 @@ details.fold summary:hover { color: var(--accent); }
 .bib:hover { text-decoration-color: currentColor; }
 .news { display: grid; grid-template-columns: 76px 1fr auto; gap: 4px 20px; }
 .kind { font-size: 15px; color: var(--muted); }
-.award .kind, .patent .kind { color: var(--accent); font-weight: 600; }
+.award .kind, .ip .kind { color: var(--accent); font-weight: 600; }
 .cert { width: 108px; }
 .cert img { width: 100%; border: 1px solid var(--line); }
 .cert a { display: block; cursor: zoom-in; }
@@ -197,6 +204,7 @@ figcaption { font-size: 15px; color: var(--muted); margin-top: 10px; text-wrap: 
   .over { bottom: 72px; }
   .news { grid-template-columns: minmax(0, 1fr) auto; }
   .news .date { grid-column: 1/-1; }
+  .pj { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 @media print { .site-header, .site-footer, .skip, .filter, .bib, .pause { display: none !important; } }

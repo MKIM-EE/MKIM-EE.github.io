@@ -66,5 +66,34 @@
       "number": "10-2022-0121889",
       "date": "2022.09.26."
     }
+  ],
+  "software": [
+    {
+      "title": "머신러닝 대리모델과 능동학습 기반 3권선 변압기 설계 자동화 프로그램",
+      "authors": "김민승",
+      "highlight": "김민승",
+      "holder": "한양대학교 에리카산학협력단",
+      "number": "C-2026-068020",
+      "date": "2026.12.10.",
+      "image": "assets/images/news/software-c-2026-068020.webp"
+    },
+    {
+      "title": "3D 큐브형 Tx 코일 어레이의 자기장 집속 최적화 프로그램",
+      "authors": "김민승",
+      "highlight": "김민승",
+      "holder": "한양대학교 에리카산학협력단",
+      "number": "C-2026-068019",
+      "date": "2026.12.10.",
+      "image": "assets/images/news/software-c-2026-068019.webp"
+    },
+    {
+      "title": "인공신경망 대리 모델 기반 평면 코일용 3D 자기장 집속기",
+      "authors": "김민승",
+      "highlight": "김민승",
+      "holder": "한양대학교 에리카산학협력단",
+      "number": "C-2026-068018",
+      "date": "2026.12.10.",
+      "image": "assets/images/news/software-c-2026-068018.webp"
+    }
   ]
 }
