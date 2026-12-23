@@ -384,9 +384,13 @@ def build_news(prof, jr, conf, pat):
         return n[0], n[1]
     rows = [(ym(p["date"]), "paper", kind, p["title"], p.get("url"), p["venue"], first_page(p))
             for kind, ps in (("Journal paper", jr["sci"] + jr["kci"]), ("Conference paper", conf["international"] + conf["domestic"])) for p in ps]
-    rows += [(ym(a["date"]), "award", "Award", a.get("award") or a["description"], None, " / ".join(x for x in (a.get("paper"), a["description"]) if x) if a.get("award") else "",
-              picture(a.get("image"), f'Certificate: {a.get("award") or a["description"]}'))
-             for a in prof["academic_activities"] if "award" in (a.get("badges") or [])]
+    for a in prof["awards"]:
+        who = a.get("recipient")
+        if who and who != prof["name_ko"]:
+            who += " (co-author)"
+        sub = " / ".join(x for x in (a.get("paper"), a["event"], f"Recipient: {who}" if who else "") if x) if a.get("award") else ""
+        rows.append((ym(a["date"]), "award", "Award", a.get("award") or a["event"], None, sub,
+                     picture(a.get("image"), f'Certificate: {a.get("award") or a["event"]}, {a["event"]}')))
     rows += [(ym(p["date"]), "patent", kind, p["title"], None, f'No. {p["number"]}', picture(p.get("image"), f'Certificate: {p["title"]}'))
              for kind, ps in (("Patent registered", pat["registration"]), ("Patent applied", pat["application"])) for p in ps]
     order = {"award": 0, "patent": 1, "paper": 2}
@@ -403,7 +407,7 @@ def build_news(prof, jr, conf, pat):
 
 
 def build_publications(jr, conf, prof):
-    awards = {a["paper"]: a for a in prof["academic_activities"] if a.get("paper")}
+    awards = {a["paper"]: a for a in prof["awards"] if a.get("paper")}
     unknown = set(awards) - {p["title"] for p in conf["international"] + conf["domestic"]}
     if unknown:
         sys.exit(f"profile.json: award paper not in conferences.json: {unknown}")

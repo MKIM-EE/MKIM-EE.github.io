@@ -48,10 +48,10 @@ python scripts/build.py
 
 ### News 탭
 
-News는 따로 관리하지 않는다. 논문, 특허, `award` 배지가 붙은 학술 활동에서 자동으로 만들어진다.
+News는 따로 관리하지 않는다. 논문, 특허, 수상(`data/profile.json`의 `awards`)에서 자동으로 만들어진다.
 
-- 증서 그림: 그림을 `assets/images/news/`에 넣고 해당 항목에 `"image": "assets/images/news/파일명.webp"`를 추가한다. 특허는 `data/patents.json`, 상장은 `data/profile.json`의 `academic_activities`이다.
-- 수상 이름: 같은 활동 항목에 `"award": "상 이름"`을 추가한다.
+- 증서 그림: 그림을 `assets/images/news/`에 넣고 해당 항목에 `"image": "assets/images/news/파일명.webp"`를 추가한다. 특허는 `data/patents.json`, 상장은 `data/profile.json`의 `awards`이다.
+- 수상: `awards`에 날짜, 상 이름, 행사, 수상자(`recipient`), 논문, 그림을 적는다. 수상자가 본인이 아니면 News에 수상자가 공저자임이 표시된다.
 - 특허증의 등록사항 쪽에는 발명자의 주소와 생년월일이 있으므로 올리지 않는다.
 
 ### 논문 첫 쪽 그림
