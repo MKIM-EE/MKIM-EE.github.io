@@ -63,7 +63,8 @@ html { scroll-padding-top: 84px; }
 .scene.design { position: absolute; inset: 0; }
 .design canvas, .design .still { position: absolute; inset: 0; width: 100%; height: 100%; }
 .design canvas { opacity: 0; transition: opacity .7s; }
-.design.on canvas { opacity: 1; }
+.design canvas + canvas { transition-duration: .2s; }
+.design.on canvas, .design.net canvas + canvas { opacity: 1; }
 .design .still { object-fit: contain; mask-image: linear-gradient(transparent, #000 6%, #000 94%, transparent); }
 .over { position: absolute; z-index: 2; left: var(--pad); right: var(--pad); bottom: clamp(44px, 8vh, 88px); }
 h1.name { font-size: clamp(44px, 7.4vw, 108px); font-weight: 700; letter-spacing: -.04em; line-height: 1; }

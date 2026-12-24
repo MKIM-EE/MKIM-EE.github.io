@@ -61,9 +61,13 @@ SCI 논문은 `data/journals.json`에 `"image"`와 `"license"`를 함께 넣으�
 
 증서와 첫 쪽 그림은 Publications, IP, News에 함께 나오고, 누르면 같은 화면에서 크게 보인다. 상장은 `data/profile.json`의 `"paper"`가 학회 논문 제목과 같으면 그 논문 옆에도 나온다.
 
+### CV
+
+CV는 KR과 EN 두 버전이고 실적은 같다. 틀은 모두 영어이며, KR은 국내 실적만 한국어로 보여 준다. `data/*.json`의 `title_en`이 EN 버전 제목이며, `title_en_source`는 공식 영문 제목(`official`)인지 직접 번역한 것(`translated`)인지 적어 두는 기록이며 화면에는 나오지 않는다. 한국어 논문, 특허, 과제를 추가할 때 두 항목을 함께 적는다. 기관의 영문명은 `scripts/build.py`의 `AGENCY_EN`에 있다.
+
 ### 홈 배너
 
-`js/hero.js`가 학습된 작은 신경망(3-8-8-4)과 변압기 코어의 FEM 결과를 그린다. 데이터는 `assets/figures/hero.bin`, `hero.json`이며, 코어 6개를 미리 풀어 둔 것이다. 브라우저는 삼각형을 그리고 두 해를 섞기만 한다(초당 30장). GPU가 없거나 느리면 정지 그림 `hero.webp`, `hero-phone.webp`로 바뀐다. 치수와 데이터는 일반 교과서 모델에서 만든 것으로, 과제 자료가 아니다.
+`js/hero.js`가 학습된 작은 신경망(3-16-16-4)과 변압기 코어의 FEM 결과를 그린다. 데이터는 `assets/figures/hero.bin`, `hero.json`이며, 코어 6개를 미리 풀어 둔 것이다. 브라우저는 삼각형을 그리고 두 해를 섞기만 한다(초당 30장). GPU가 없거나 느리면 정지 그림 `hero.webp`, `hero-phone.webp`로 바뀐다. 치수와 데이터는 일반 교과서 모델에서 만든 것으로, 과제 자료가 아니다.
 
 ### Research 탭
 

@@ -2,41 +2,57 @@
   "national": [
     {
       "title": "머신러닝 기반 3D & 3B 자기장 집속 기술 개발",
+      "title_en": "Development of Machine Learning-Based 3D and 3B Magnetic Field Focusing Technology",
+      "title_en_source": "translated",
       "agency": "(재)한국연구재단",
       "period": "2024.09. - 2027.08."
     },
     {
       "title": "탄소중립형 재생에너지 확대를 위한 GFM 적용 MW급 풍력발전용 SST 전력변환장치 개발 및 실증",
+      "title_en": "Development and Demonstration of a GFM MW-Class SST Power Converter for Wind Turbines to Accelerate Carbon-Neutral Renewable Expansion",
+      "title_en_source": "official",
       "agency": "한국에너지기술평가원",
       "period": "2025.11. - 2026.12."
     },
     {
       "title": "미래차 충전용 고신뢰 Cool 패키징 및 충전기용 유무선 하이브리드 파워모듈 기술개발",
+      "title_en": "Development of Technology for High-Reliability Cool Packaging for Future Vehicle Charging and Wired/Wireless Hybrid Power Module for Chargers",
+      "title_en_source": "official",
       "agency": "한국산업기술기획평가원",
       "period": "2024.10. - 2026.12."
     },
     {
       "title": "DC 그리드 에너지 혁신연구센터",
+      "title_en": "DC Grid Energy Innovation Research Center",
+      "title_en_source": "official",
       "agency": "한국에너지기술평가원",
       "period": "2024.03. - 2026.12."
     },
     {
       "title": "KERICA 학연 융합 연구 플랫폼 구축",
+      "title_en": "KERICA Academia-Institute Convergence Research Platform",
+      "title_en_source": "translated",
       "agency": "한국전기연구원",
       "period": "2026.03. - 2026.08."
     },
     {
       "title": "전기의료기기 분야 협력체계 구축 및 요소기술개발",
+      "title_en": "Establishment of a Cooperation System and Development of Core Technologies for Electromedical Devices",
+      "title_en_source": "translated",
       "agency": "한국전기연구원",
       "period": "2024.06. - 2024.11."
     },
     {
       "title": "측정기반 동기조상기 모델 구축 및 계통관성 운영기술 개발",
+      "title_en": "Development of Synchronous Condenser Model and Power System Inertia Operating Technology",
+      "title_en_source": "official",
       "agency": "한국에너지기술평가원",
       "period": "2022.04. - 2023.08."
     },
     {
       "title": "공공 커뮤니티내 블록체인 기반 EV-신재생 연계 DC 전력 거래 플랫폼 시스템 개발",
+      "title_en": "Development of DC Power Trade Platform System in Public Community Which Is Connected by EV-Renewable Based",
+      "title_en_source": "official",
       "agency": "한국에너지기술평가원",
       "period": "2021.09. - 2023.08."
     }
@@ -44,51 +60,71 @@
   "industry": [
     {
       "title": "CPT 방식 무선전력 전송 기술",
+      "title_en": "Capacitive Wireless Power Transfer (CPT) Technology",
+      "title_en_source": "translated",
       "agency": "삼성전자(주)",
       "period": "2026.10. - 2027.08."
     },
     {
       "title": "모빌리티 관제 데이터센터 PSU 전력밀도 최적화 기술 연구",
+      "title_en": "Power Density Optimization of Power Supply Units for Mobility Control Data Centers",
+      "title_en_source": "translated",
       "agency": "주식회사 에이텀",
       "period": "2026.01. - 2026.12."
     },
     {
       "title": "바이폴라 전기수술기 HW 기술개발",
+      "title_en": "Hardware Development of a Bipolar Electrosurgical Unit",
+      "title_en_source": "translated",
       "agency": "아이메디컴(주)",
       "period": "2025.09. - 2026.08."
     },
     {
       "title": "머신러닝 기반 컨버터 최적화 설계 플랫폼 구축",
+      "title_en": "Machine Learning-Based Converter Design Optimization Platform",
+      "title_en_source": "translated",
       "agency": "주식회사 현대케피코",
       "period": "2025.07. - 2026.06."
     },
     {
       "title": "(기술이전) MVDC용 고주파 변압기 최적설계",
+      "title_en": "(Technology transfer) Optimal Design of High-Frequency Transformers for MVDC",
+      "title_en_source": "translated",
       "agency": "한양대학교 에리카산학협력단",
       "period": "2025.01. - 2026.01."
     },
     {
       "title": "전기수술용 블레이드 가열 메커니즘 연구",
+      "title_en": "Heating Mechanism of Electrosurgical Blades",
+      "title_en_source": "translated",
       "agency": "주식회사 씨엔씨테크놀러지",
       "period": "2025.07. - 2025.10."
     },
     {
       "title": "소전력 기기용 무선 충전 기술 개발",
+      "title_en": "Wireless Charging Technology for Low-Power Devices",
+      "title_en_source": "translated",
       "agency": "삼성전자(주)",
       "period": "2024.10. - 2025.10."
     },
     {
       "title": "전력계통 신재생에너지용 컨버터 및 머신러닝 기반 자성체 최적 설계",
+      "title_en": "Converters for Renewable Energy in Power Systems and Machine Learning-Based Optimal Design of Magnetics",
+      "title_en_source": "translated",
       "agency": "주식회사 제타일렉",
       "period": "2025.01. - 2025.07."
     },
     {
       "title": "MVDC 양방향 컨버터 제어기 및 머신러닝 기반 변압기 최적 설계",
+      "title_en": "Controller for MVDC Bidirectional Converters and Machine Learning-Based Optimal Transformer Design",
+      "title_en_source": "translated",
       "agency": "인터모빌리티㈜",
       "period": "2025.01. - 2025.07."
     },
     {
       "title": "다중 EV OBC 균등전력 제어 연구",
+      "title_en": "Equal Power Control of Multiple EV On-Board Chargers",
+      "title_en_source": "translated",
       "agency": "주식회사 이진스",
       "period": "2024.07. - 2025.06."
     }
@@ -96,21 +132,29 @@
   "training": [
     {
       "title": "화합물전력반도체 전문인력양성",
+      "title_en": "Compound Power Semiconductor Specialist Training",
+      "title_en_source": "official",
       "agency": "한국산업기술진흥원",
       "period": "2025.03. - 2027.02."
     },
     {
       "title": "[BK21 FOUR] 고신뢰성 에너지용 지능형 시스템반도체 교육연구단",
+      "title_en": "[BK21 FOUR] Highly-Reliable Smart System-Semiconductor Education and Research Center for Energy Systems",
+      "title_en_source": "official",
       "agency": "(재)한국연구재단",
       "period": "2024.03. - 2027.02."
     },
     {
       "title": "ICT 스마트 융복합 부품소재 기반 대학-기업연계형 Open-Lab 육성지원",
+      "title_en": "University-Industry Open-Lab Program Based on ICT Smart Convergence Components and Materials",
+      "title_en_source": "translated",
       "agency": "(재)과학기술사업화진흥원",
       "period": "2024.03. - 2024.12."
     },
     {
       "title": "광주·전남지역에너지 클러스터 인재양성",
+      "title_en": "Gwangju Jeonnam Regional Energy Cluster Talent Cultivation",
+      "title_en_source": "official",
       "agency": "한국에너지기술평가원",
       "period": "2022.09. - 2023.08."
     }

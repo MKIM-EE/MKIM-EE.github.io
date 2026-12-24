@@ -2,6 +2,8 @@
   "registration": [
     {
       "title": "양방향 컨버터에 적용되는 고주파 변압기와 고주파 변압기의 설계 방법",
+      "title_en": "High-Frequency Transformers and Design Methods Applied to Bidirectional Converters",
+      "title_en_source": "official",
       "authors": "이은규, 이은수, 최준범, 김민승, 김재준, 표기현",
       "highlight": "김민승",
       "number": "10-2889946",
@@ -10,6 +12,8 @@
     },
     {
       "title": "거리에 따른 개별 차량 맞춤형 신호등 시스템 및 방법",
+      "title_en": "Traffic Light Systems and Methods Tailored to Individual Vehicles According to Distance",
+      "title_en_source": "official",
       "authors": "이수형, 김민승",
       "highlight": "김민승",
       "number": "10-2652239",
@@ -19,6 +23,8 @@
   "application": [
     {
       "title": "시뮬레이션 데이터 기반 학습 모델을 이용한 전자기 소자의 설계 장치 및 방법",
+      "title_en": "Apparatus and Method for Designing Electromagnetic Device Using Simulation Data-Driven Surrogate Model",
+      "title_en_source": "official",
       "authors": "전준혁, 이은수, 김민승",
       "highlight": "김민승",
       "number": "10-2026-0101133",
@@ -26,6 +32,8 @@
     },
     {
       "title": "인공신경망을 이용한 자기장 집속 장치 및 방법",
+      "title_en": "Apparatus and Method for Focusing Magnetic Field Based on an Artificial Neural Network",
+      "title_en_source": "official",
       "authors": "이은수, 김민승",
       "highlight": "김민승",
       "number": "10-2026-0047881",
@@ -33,6 +41,8 @@
     },
     {
       "title": "멀티 액티브 브릿지 컨버터용 통합 변압기",
+      "title_en": "Integrated Transformer for Multi-Active-Bridge Converter",
+      "title_en_source": "official",
       "authors": "이은수, 김민승, 이슬, 이호준, 김소연, 이은규, 최준범, 최종석",
       "highlight": "김민승",
       "number": "10-2025-0055251",
@@ -40,6 +50,8 @@
     },
     {
       "title": "EV 감지코일을 이용한 EV 정렬편차 감지장치 및 이를 이용한 감지방법",
+      "title_en": "Device for Detecting Alignment Deviation of EV Using EV Detection Coil and Detection Method Using the Device",
+      "title_en_source": "official",
       "authors": "이은수, 김민승, 한동연",
       "highlight": "김민승",
       "number": "10-2024-0121737",
@@ -47,6 +59,8 @@
     },
     {
       "title": "무효전력 주입을 기반으로 단독 운전을 검출하는 그리드포밍 인버터 및 단독운전 검출 방법",
+      "title_en": "Method for Detecting Islanding Operation of a Grid-Forming Inverter Through Grid-Forming Inverter and Reactive Power Injection",
+      "title_en_source": "official",
       "authors": "이은규, 이은수, 김민승, 최준범, 이호준",
       "highlight": "김민승",
       "number": "10-2024-0121301",
@@ -54,6 +68,8 @@
     },
     {
       "title": "CCM 모드 비절연 양방향 DC 컨버터 및 그 제어방법",
+      "title_en": "Non-Insulated Bidirectional DC Converter in CCM Mode and Its Control Method",
+      "title_en_source": "official",
       "authors": "이수형, 김민승, 최동휘",
       "highlight": "김민승",
       "number": "10-2023-0139284",
@@ -61,6 +77,8 @@
     },
     {
       "title": "차량 속도 및 거리 맞춤형 보조 신호등 시스템",
+      "title_en": "Vehicle Speed and Distance Customized Auxiliary Traffic Light System",
+      "title_en_source": "official",
       "authors": "이수형, 김민승",
       "highlight": "김민승",
       "number": "10-2022-0121889",
@@ -70,6 +88,8 @@
   "software": [
     {
       "title": "머신러닝 대리모델과 능동학습 기반 3권선 변압기 설계 자동화 프로그램",
+      "title_en": "Automated Design Program for Three-Winding Transformers Based on a Machine Learning Surrogate Model and Active Learning",
+      "title_en_source": "translated",
       "authors": "김민승",
       "highlight": "김민승",
       "holder": "한양대학교 에리카산학협력단",
@@ -79,6 +99,8 @@
     },
     {
       "title": "3D 큐브형 Tx 코일 어레이의 자기장 집속 최적화 프로그램",
+      "title_en": "Magnetic Field Focusing Optimization Program for 3D Cube-Type Tx Coil Arrays",
+      "title_en_source": "translated",
       "authors": "김민승",
       "highlight": "김민승",
       "holder": "한양대학교 에리카산학협력단",
@@ -88,6 +110,8 @@
     },
     {
       "title": "인공신경망 대리 모델 기반 평면 코일용 3D 자기장 집속기",
+      "title_en": "3D Magnetic Field Focusing Tool for Planar Coils Based on an Artificial Neural Network Surrogate Model",
+      "title_en_source": "translated",
       "authors": "김민승",
       "highlight": "김민승",
       "holder": "한양대학교 에리카산학협력단",
