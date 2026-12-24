@@ -247,9 +247,8 @@ def build_home(prof, sc, res):
     stats = (f'<a class="stats" href="{esc(sc["url"])}" target="_blank" rel="noopener noreferrer" title="Google Scholar">'
              + "".join(f'<span>{l}<b>{sc[k]}</b></span>' for l, k in
                        (("Citations", "citations"), ("h-index", "h_index"), ("i10-index", "i10_index"))) + "</a>")
-    blades = (ROOT / "scripts" / "hero_blades.svg").read_text(encoding="utf-8")
-    hero = f"""<section class="hero"><div class="scene dawn"><div class="stage">
-<img src="assets/images/dawn.webp" width="2400" height="1125" alt="Illustration of an offshore wind farm at dawn" fetchpriority="high">{blades}<canvas aria-hidden="true"></canvas></div>
+    hero = f"""<section class="hero"><div class="scene design"><canvas aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas>
+<noscript><picture><source media="(max-width: 959px)" srcset="assets/images/hero-phone.webp"><img class="still" src="assets/images/hero.webp" alt=""></picture></noscript>
 <button class="pause" type="button" hidden>Pause</button></div>
 <div class="over"><h1 class="name">{esc(prof["name"])}<span lang="ko">{esc(prof.get("name_ko", ""))}</span></h1>
 <p class="lede">{esc(prof["title"])}, {esc(prof["affiliation"])}</p></div></section>

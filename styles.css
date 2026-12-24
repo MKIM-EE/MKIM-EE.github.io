@@ -55,20 +55,16 @@ html { scroll-padding-top: 84px; }
 .site-footer { font-size: 15px; color: var(--muted); padding: 40px 0 56px; margin-top: 72px; }
 
 /* ---------- home banner ---------- */
-/* clear over the picture at the top, white once the page scrolls (common.js sets .solid) */
-.home .site-header { position: fixed; left: 0; right: 0; transition: background-color .2s, color .2s; }
-.home .site-header:not(.solid) { background: none; border-color: transparent; color: #fff; }
+/* clear over the figure at the top, white once the page scrolls (common.js sets .solid) */
+.home .site-header { position: fixed; left: 0; right: 0; transition: background-color .2s; }
+.home .site-header:not(.solid) { background: none; border-color: transparent; }
 @media (scripting: none) { .home .site-header { position: absolute; } }
-.hero { position: relative; height: min(88vh, 900px); min-height: 540px; overflow: hidden; color: #fff; background: #3e6283; }
-.scene.dawn { position: absolute; inset: 0; container-type: size; }
-/* the stage keeps the picture's aspect ratio and covers the banner; --fx is the horizontal focus */
-.stage { --w: max(100cqw, 213.33cqh); --fx: .56; position: absolute; width: var(--w); aspect-ratio: 2400/1125; left: calc((100cqw - var(--w))*var(--fx)); bottom: calc((100cqh - var(--w)*.46875)*.3); }
-.stage > * { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
-.rot { animation: spin calc(var(--spin)*var(--slow, 1)) linear infinite; animation-delay: var(--o); }
-.paused .rot { animation-play-state: paused; }
-@keyframes spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { :root { --slow: 1.8; } }
-.scene.dawn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,28,48,.45), transparent 26%), linear-gradient(75deg, rgba(9,25,43,.62), rgba(9,25,43,.18) 42%, transparent 60%); }
+.hero { position: relative; height: min(88vh, 900px); min-height: 540px; overflow: hidden; background: #f8fafb; border-bottom: 1px solid var(--line); }
+.scene.design { position: absolute; inset: 0; }
+.design canvas, .design .still { position: absolute; inset: 0; width: 100%; height: 100%; }
+.design canvas { opacity: 0; transition: opacity .7s; }
+.design.on canvas { opacity: 1; }
+.design .still { object-fit: contain; mask-image: linear-gradient(transparent, #000 6%, #000 94%, transparent); }
 .over { position: absolute; z-index: 2; left: var(--pad); right: var(--pad); bottom: clamp(44px, 8vh, 88px); }
 h1.name { font-size: clamp(44px, 7.4vw, 108px); font-weight: 700; letter-spacing: -.04em; line-height: 1; }
 h1.name span { display: block; font-size: .42em; font-weight: 500; letter-spacing: -.01em; margin-top: .35em; }
@@ -182,7 +178,6 @@ figcaption { font-size: 15px; color: var(--muted); margin-top: 10px; text-wrap: 
   .proj, .proj:nth-child(even) { grid-template-columns: minmax(0, 1fr); padding-bottom: 40px; }
   .proj:nth-child(even) figure { order: 0; }
   .tiles { grid-template-columns: 1fr 1fr; }
-  .stage { --fx: .86; }
   .about { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .side { position: static; display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 20px 28px; align-items: center; }
   .contact { flex-flow: row wrap; gap: 6px 20px; margin: 0; }
@@ -199,7 +194,6 @@ figcaption { font-size: 15px; color: var(--muted); margin-top: 10px; text-wrap: 
   .facts .row { grid-template-columns: minmax(0, 1fr); padding: 28px 0; }
   .pub-section .item:has(.cert) { padding-right: 96px; min-height: 164px; }
   .cert { width: 80px; }
-  .scene.dawn::after { background: linear-gradient(180deg, rgba(10,28,48,.5), transparent 30%, transparent 45%, rgba(9,25,43,.72)); }
   .hero .pause { bottom: 16px; }
   .over { bottom: 72px; }
   .news { grid-template-columns: minmax(0, 1fr) auto; }

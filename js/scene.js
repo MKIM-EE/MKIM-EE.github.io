@@ -1,9 +1,9 @@
 /* Shared figure loop: starts by itself for every visitor, pauses off screen, one visible Pause button.
    With "reduce motion" on, the loop still runs, at a slower pace (slow < 1). */
-window.Scene = function (host, draw) {
-  const slow = matchMedia('(prefers-reduced-motion: reduce)').matches ? .45 : 1;
+window.Scene = function (host, draw, fps, calm) { // fps: optional frame rate limit; calm: optional pace under "reduce motion"
+  const slow = matchMedia('(prefers-reduced-motion: reduce)').matches ? calm || .45 : 1;
   const btn = host.querySelector('.pause'); let on = true, vis = true, raf = 0, last = 0, t = 0; host.classList.add('live');
-  const tick = now => { raf = 0; const dt = Math.min((now - last) / 1000, .05); last = now; t += dt * slow; draw(t, dt * slow); go(); };
+  const tick = now => { raf = 0; if (fps && now - last < 1000 / fps - 4) return go(); const dt = Math.min((now - last) / 1000, .1); last = now; t += dt * slow; draw(t, dt * slow); go(); };
   const go = () => { if (on && vis && !document.hidden && !raf) { if (!last || performance.now() - last > 200) last = performance.now(); raf = requestAnimationFrame(tick); } };
   const set = v => { on = v; host.classList.toggle('paused', !on); if (btn) { btn.textContent = on ? 'Pause' : 'Play'; btn.setAttribute('aria-label', on ? 'Pause animation' : 'Play animation'); } go(); };
   if (btn) { btn.hidden = false; btn.addEventListener('click', () => set(!on)); }
